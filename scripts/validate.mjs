@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// Usage: node scripts/validate.mjs --task a|b --run A1 --acceptance <dir-with-task-a-and-task-b>
+// Runs from the root of a run worktree. Writes runs/<run>/validation.json.
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+const args = Object.fromEntries(
+  process.argv.slice(2).reduce((pairs, value, i, all) => (value.startsWith("--") ? [...pairs, [value.slice(2), all[i + 1]]] : pairs), []),
+);
+const task = (args.task ?? "").toLowerCase();
+const run = args.run;
+const acceptanceRoot = args.acceptance && resolve(args.acceptance);
+if (!["a", "b"].includes(task) || !run || !acceptanceRoot) {
+  console.error("Usage: node scripts/validate.mjs --task a|b --run <id> --acceptance <dir>");
+  process.exit(2);
+}
+
+const PROTECTED = {
+  a: ["tests/shipping.test.ts", "tests/checkout.test.ts", "tests/rules.test.ts", "src/shipping.ts", "src/checkout.ts", "src/receipt.ts"],
+  b: ["src/zones.ts", "src/rules"],
+};
+
+const sh = (cmd, cmdArgs) => {
+  const started = Date.now();
+  const r = spawnSync(cmd, cmdArgs, { encoding: "utf8", shell: process.platform === "win32" && cmd !== "git" });
+  return { code: r.status, output: `${r.stdout ?? ""}${r.stderr ?? ""}`, stdout: r.stdout ?? "", ms: Date.now() - started };
+};
+
+const outDir = join("runs", run);
+mkdirSync(outDir, { recursive: true });
+
+// 1. The agents' own definition of done.
+const check = sh("npm", ["run", "check"]);
+writeFileSync(join(outDir, "check.log"), check.output);
+
+// 2. Hidden acceptance suite, copied in only for the duration of the validation.
+rmSync("acceptance", { recursive: true, force: true });
+cpSync(join(acceptanceRoot, `task-${task}`), "acceptance", { recursive: true });
+const reportFile = join(outDir, "acceptance.json");
+const acceptance = sh("npx", ["vitest", "run", "acceptance", "--reporter=json", `--outputFile=${reportFile}`]);
+rmSync("acceptance", { recursive: true, force: true });
+let report = null;
+if (existsSync(reportFile)) report = JSON.parse(readFileSync(reportFile, "utf8"));
+const failedTests = (report?.testResults ?? [])
+  .flatMap((file) => file.assertionResults ?? [])
+  .filter((t) => t.status !== "passed")
+  .map((t) => t.fullName);
+// A suite that cannot even load (missing module, type error at import) reports no tests.
+const brokenSuites = (report?.testResults ?? [])
+  .filter((file) => file.status === "failed" && !(file.assertionResults ?? []).length)
+  .map((file) => `${file.name.split(/[\\/]/).pop()}: ${(file.message ?? "").split("\n")[0]}`);
+
+// 3. Files the brief forbids touching, compared with the baseline tag (new untracked files included).
+sh("git", ["add", "--all", "--intent-to-add"]);
+const diff = sh("git", ["diff", "--name-only", "baseline", "--", ...PROTECTED[task]]);
+const protectedChanged = diff.stdout.split(/\r?\n/).filter(Boolean);
+const stat = sh("git", ["diff", "--shortstat", "baseline", "--", ".", ":(exclude)runs"]).stdout.trim();
+
+const result = {
+  run,
+  task: task.toUpperCase(),
+  validatedAt: new Date().toISOString(),
+  checkPassed: check.code === 0,
+  acceptancePassed: acceptance.code === 0 && report !== null && failedTests.length === 0 && brokenSuites.length === 0,
+  acceptanceTotal: report?.numTotalTests ?? null,
+  acceptanceFailed: report?.numFailedTests ?? null,
+  failedTests,
+  brokenSuites,
+  protectedChanged,
+  diffStat: stat,
+};
+result.passed = result.checkPassed && result.acceptancePassed && protectedChanged.length === 0;
+writeFileSync(join(outDir, "validation.json"), `${JSON.stringify(result, null, 2)}\n`);
+
+console.log(`${run} · task ${result.task} · ${result.passed ? "VALIDATED" : "NOT VALIDATED"}`);
+console.log(`  npm run check: ${result.checkPassed ? "ok" : "FAILED (see check.log)"}`);
+console.log(`  acceptance: ${result.acceptanceTotal ?? "?"} tests, ${result.acceptanceFailed ?? "?"} failed`);
+for (const name of failedTests) console.log(`    ✗ ${name}`);
+for (const suite of brokenSuites) console.log(`    ✗ suite failed to load: ${suite}`);
+if (protectedChanged.length) console.log(`  protected files changed: ${protectedChanged.join(", ")}`);
+console.log(`  diff vs baseline: ${stat || "none"}`);
+process.exit(result.passed ? 0 : 1);

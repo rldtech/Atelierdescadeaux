@@ -1,0 +1,16 @@
+{
+  "name": "atelier-des-cadeaux",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini-atelier de préparation des cadeaux : terrain d'expérience agent seul vs équipe d'agents.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
