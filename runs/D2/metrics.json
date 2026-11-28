@@ -17,6 +17,7 @@
   "maxParallelSubagents": 2,
   "parallelOverlapMin": 1.2,
   "coordinationToolCalls": 4,
+  "delegationDurationMin": 0.2,
   "coordinatorWaitMin": 0,
   "preparationToFirstDelegationMin": 1.2,
   "afterLastSubagentToDoneMin": 0.4,
