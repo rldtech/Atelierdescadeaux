@@ -1,0 +1,33 @@
+{
+  "run": "D1",
+  "config": "solo",
+  "task": "D-COURT",
+  "session": "9089b595-cb14-4239-b6a0-6c8a55d26dad",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 3.6,
+  "elapsedToValidatedMin": 4.5,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.4,
+  "subagentActiveMin": 0,
+  "cumulativeActiveMin": 3.4,
+  "subagentsLaunched": 0,
+  "maxParallelSubagents": 0,
+  "parallelOverlapMin": 0,
+  "coordinationToolCalls": 0,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": null,
+  "afterLastSubagentToDoneMin": null,
+  "toolCalls": 20,
+  "failedToolCalls": 0,
+  "editCalls": 2,
+  "checkRuns": 1,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 0.2,
+  "subagentTokens": null,
+  "premiumRequests": 1,
+  "aiu": 8.88,
+  "subagents": []
+}
