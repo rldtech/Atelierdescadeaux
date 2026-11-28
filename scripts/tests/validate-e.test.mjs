@@ -97,6 +97,11 @@ test("validates E without exposing hidden cases and rejects forbidden changes", 
     assert.equal(coupled.result.status, 1);
     assert.equal(coupled.data.acceptanceCasesPassed, 216);
     assert.deepEqual(coupled.data.protectedChanged, ["src/tour/fuel.ts"]);
+
+    rmSync(join(candidate, "src", "tour", "index.ts"));
+    const missingIndex = validate("missing-index");
+    assert.equal(missingIndex.result.status, 1);
+    assert.ok(missingIndex.data.protectedChanged.includes("src/tour/index.ts"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

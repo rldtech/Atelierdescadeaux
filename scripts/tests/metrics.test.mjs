@@ -14,6 +14,7 @@ test("reports the selected model and coordinator phase durations", () => {
       event("session.start", 0, { selectedModel: "gpt-6.1-terra" }),
       event("user.message", 0, { content: "start" }),
       event("assistant.turn_start", 0, {}),
+      event("user.message", 5, { content: "", source: "autopilot", isAutopilotContinuation: true }),
       event("tool.execution_start", 10, { toolCallId: "t", toolName: "task", arguments: { mode: "background" } }),
       event("subagent.started", 10, { toolCallId: "t" }),
       event("tool.execution_complete", 20, { toolCallId: "t", success: true }),
@@ -37,6 +38,7 @@ test("reports the selected model and coordinator phase durations", () => {
     const metrics = JSON.parse(readFileSync(join(root, "runs", "D1", "metrics.json"), "utf8"));
     assert.deepEqual(metrics.models, ["gpt-6.1-terra"]);
     assert.equal(metrics.elapsedToValidatedMin, 1.5);
+    assert.equal(metrics.humanInterventions, 0);
     assert.equal(metrics.preparationToFirstDelegationMin, 0.2);
     assert.equal(metrics.delegationDurationMin, 0.2);
     assert.equal(metrics.afterLastSubagentToDoneMin, 0.2);

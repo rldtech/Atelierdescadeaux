@@ -33,7 +33,7 @@ const ofType = (type) => events.filter((e) => e.type === type);
 const isMain = (e) => !e.agentId;
 
 // --- Wall clock -------------------------------------------------------------
-const userMessages = ofType("user.message").filter(isMain);
+const userMessages = ofType("user.message").filter((e) => isMain(e) && !e.data?.isAutopilotContinuation);
 const start = userMessages[0]?.t ?? events[0].t;
 const lastTurnEnd = ofType("assistant.turn_end").filter(isMain).at(-1)?.t ?? events.at(-1).t;
 const validationTime = args["validated-at"] ?? (validation?.passed ? validation.validatedAt : null);

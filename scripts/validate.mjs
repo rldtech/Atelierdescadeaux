@@ -111,10 +111,11 @@ const protectedChanged = completeProtection
   : changed;
 if (isE) {
   const ts = await import("typescript");
-  const index = ts.createSourceFile("index.ts", readFileSync("src/tour/index.ts", "utf8"), ts.ScriptTarget.Latest, true);
+  const indexContents = existsSync("src/tour/index.ts") ? readFileSync("src/tour/index.ts", "utf8") : null;
+  const index = indexContents === null ? null : ts.createSourceFile("index.ts", indexContents, ts.ScriptTarget.Latest, true);
   const moduleNames = largeModules;
   const modules = new Set(["./types", ...eLevels[task].map((name) => `./${name}`)]);
-  const valid = index.parseDiagnostics.length === 0 && index.statements.every((statement) =>
+  const valid = index !== null && index.parseDiagnostics.length === 0 && index.statements.every((statement) =>
     ts.isExportDeclaration(statement) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
     && modules.has(statement.moduleSpecifier.text)
     && (!statement.exportClause || ts.isNamedExports(statement.exportClause)));
