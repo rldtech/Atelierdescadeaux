@@ -1,0 +1,54 @@
+{
+  "run": "D2",
+  "config": "team",
+  "task": "D-COURT",
+  "session": "5c3a5711-076c-4a75-bc75-ad544d3a7383",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 3.6,
+  "elapsedToValidatedMin": 4.1,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 2,
+  "subagentActiveMin": 3.2,
+  "cumulativeActiveMin": 5.2,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 1.3,
+  "coordinationToolCalls": 4,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.2,
+  "afterLastSubagentToDoneMin": 0.4,
+  "toolCalls": 32,
+  "failedToolCalls": 0,
+  "editCalls": 3,
+  "checkRuns": 5,
+  "checkRunsWithFailures": 1,
+  "checkDurationMin": 0.9,
+  "subagentTokens": 575123,
+  "premiumRequests": 1,
+  "aiu": 18.59,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795876071621,
+      "end": 1795876152203,
+      "durationMs": 80584,
+      "toolCalls": 6,
+      "tokens": 262345,
+      "prompt": "Implémente le journal du palier court de briefs/task-d.md. Lis le brief intégralement et respecte strictement ses contraintes : ne modifie aucun fichier existan"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795876071624,
+      "end": 1795876184815,
+      "durationMs": 113198,
+      "toolCalls": 9,
+      "tokens": 312778,
+      "prompt": "Implémente le moteur et la validation du palier court de briefs/task-d.md. Lis le brief intégralement et respecte strictement ses contraintes : ne modifie aucun"
+    }
+  ]
+}
