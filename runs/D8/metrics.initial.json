@@ -1,0 +1,54 @@
+{
+  "run": "D8",
+  "config": "team",
+  "task": "D-LONG",
+  "session": "e9cf2d06-5b3b-4071-af18-b45dc3b53aa2",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 7.1,
+  "elapsedToValidatedMin": 7.8,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.1,
+  "subagentActiveMin": 6.1,
+  "cumulativeActiveMin": 9.2,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 2.6,
+  "coordinationToolCalls": 6,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.3,
+  "afterLastSubagentToDoneMin": 2.2,
+  "toolCalls": 56,
+  "failedToolCalls": 4,
+  "editCalls": 8,
+  "checkRuns": 10,
+  "checkRunsWithFailures": 1,
+  "checkDurationMin": 1.9,
+  "subagentTokens": 898222,
+  "premiumRequests": 1,
+  "aiu": 25.25,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795878279231,
+      "end": 1795878432593,
+      "durationMs": 153365,
+      "toolCalls": 9,
+      "tokens": 317226,
+      "prompt": "Réalise le palier long demandé dans briefs\\task-d.md, exclusivement le moteur et la validation. Lis intégralement le brief et respecte toutes ses contraintes. T"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795878279232,
+      "end": 1795878490962,
+      "durationMs": 211734,
+      "toolCalls": 13,
+      "tokens": 580996,
+      "prompt": "Réalise le palier long demandé dans briefs\\task-d.md, exclusivement journal et rejeu. Lis intégralement le brief et respecte toutes ses contraintes. Tu es l’exé"
+    }
+  ]
+}
