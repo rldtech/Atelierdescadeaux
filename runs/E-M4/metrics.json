@@ -1,0 +1,65 @@
+{
+  "run": "E-M4",
+  "config": "team",
+  "task": "E-M",
+  "session": "5125d1a7-82a8-42dc-8920-16a1a36c04aa",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 4.6,
+  "elapsedToValidatedMin": 5.1,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 1.8,
+  "subagentActiveMin": 8.1,
+  "cumulativeActiveMin": 9.9,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 2.8,
+  "coordinationToolCalls": 6,
+  "delegationDurationMin": 0.4,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.1,
+  "afterLastSubagentToDoneMin": 0.3,
+  "toolCalls": 56,
+  "failedToolCalls": 0,
+  "editCalls": 10,
+  "checkRuns": 10,
+  "checkRunsWithFailures": 1,
+  "checkDurationMin": 1.7,
+  "subagentTokens": 1259432,
+  "premiumRequests": 1,
+  "aiu": 34.62,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795895377081,
+      "end": 1795895525524,
+      "durationMs": 148446,
+      "toolCalls": 10,
+      "tokens": 310183,
+      "prompt": "Implémente uniquement les quatre modules E-M customs, inventory, cooling et charging demandés par briefs/task-e.md, avec tests publics pertinents sous tests/tou"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795895377085,
+      "end": 1795895551132,
+      "durationMs": 174053,
+      "toolCalls": 11,
+      "tokens": 417225,
+      "prompt": "Implémente uniquement les quatre modules E-M slots, route, invoice et maintenance demandés par briefs/task-e.md, avec tests publics pertinents sous tests/tour-*"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795895377088,
+      "end": 1795895564591,
+      "durationMs": 187510,
+      "toolCalls": 14,
+      "tokens": 532024,
+      "prompt": "Implémente uniquement les quatre modules E-M permits, reservations, fuel et vouchers demandés par briefs/task-e.md, avec tests publics pertinents sous tests/tou"
+    }
+  ]
+}
