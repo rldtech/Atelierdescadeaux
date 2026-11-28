@@ -1,0 +1,65 @@
+{
+  "run": "E-S2",
+  "config": "team",
+  "task": "E-S",
+  "session": "3de06f6c-6756-4bda-a054-f3bae327039f",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 4.3,
+  "elapsedToValidatedMin": 6.1,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 2.3,
+  "subagentActiveMin": 7,
+  "cumulativeActiveMin": 9.3,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 2.5,
+  "coordinationToolCalls": 6,
+  "delegationDurationMin": 0.3,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.1,
+  "afterLastSubagentToDoneMin": 0.5,
+  "toolCalls": 55,
+  "failedToolCalls": 0,
+  "editCalls": 9,
+  "checkRuns": 7,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 1.6,
+  "subagentTokens": 1111945,
+  "premiumRequests": 1,
+  "aiu": 30.06,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795892906541,
+      "end": 1795893039880,
+      "durationMs": 133344,
+      "toolCalls": 10,
+      "tokens": 350439,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-S. ... Répartis les modules ... coordonne leurs réexports ». Implémente uniquement slots, "
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795892906542,
+      "end": 1795893063298,
+      "durationMs": 156763,
+      "toolCalls": 12,
+      "tokens": 402772,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-S. ... Répartis les modules ... coordonne leurs réexports ». Implémente uniquement reserva"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795892906542,
+      "end": 1795893064108,
+      "durationMs": 157575,
+      "toolCalls": 10,
+      "tokens": 358734,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-S. ... Répartis les modules ... coordonne leurs réexports ». Implémente uniquement customs"
+    }
+  ]
+}
