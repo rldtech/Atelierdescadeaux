@@ -1,0 +1,65 @@
+{
+  "run": "E-S4",
+  "config": "team",
+  "task": "E-S",
+  "session": "500058b9-faf8-40c6-8182-7dbad0096219",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 5.5,
+  "elapsedToValidatedMin": 6.9,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.2,
+  "subagentActiveMin": 9,
+  "cumulativeActiveMin": 12.2,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 3.1,
+  "coordinationToolCalls": 10,
+  "delegationDurationMin": 0.4,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 0.9,
+  "afterLastSubagentToDoneMin": 0.3,
+  "toolCalls": 70,
+  "failedToolCalls": 0,
+  "editCalls": 10,
+  "checkRuns": 10,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 2.6,
+  "subagentTokens": 1426239,
+  "premiumRequests": 1,
+  "aiu": 31.28,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795893596718,
+      "end": 1795893758018,
+      "durationMs": 161304,
+      "toolCalls": 11,
+      "tokens": 338765,
+      "prompt": "Implémente le module E-S reservations et ses tests publics pertinents. Lis briefs\\task-e.md et src\\tour\\types.ts pour les contrats et conventions. Tu travailles"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795893596717,
+      "end": 1795893763125,
+      "durationMs": 166411,
+      "toolCalls": 13,
+      "tokens": 363987,
+      "prompt": "Implémente le module E-S slots et ses tests publics pertinents. Lis briefs\\task-e.md et src\\tour\\types.ts pour les contrats et conventions. Tu travailles dans l"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795893596716,
+      "end": 1795893763818,
+      "durationMs": 167104,
+      "toolCalls": 10,
+      "tokens": 354983,
+      "prompt": "Implémente les modules E-S customs et permits, et leurs tests publics pertinents. Lis briefs\\task-e.md et src\\tour\\types.ts intégralement pour les contrats et c"
+    }
+  ]
+}
