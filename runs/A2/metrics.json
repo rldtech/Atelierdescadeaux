@@ -1,0 +1,51 @@
+{
+  "run": "A2",
+  "config": "team",
+  "task": "A",
+  "session": "6efe2d22-7471-4c1f-98e8-28c258a4a351",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 8.4,
+  "elapsedToValidatedMin": 9.9,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 6.7,
+  "subagentActiveMin": 10,
+  "cumulativeActiveMin": 16.7,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 4.6,
+  "coordinationToolCalls": 4,
+  "coordinatorWaitMin": 0,
+  "toolCalls": 49,
+  "failedToolCalls": 0,
+  "editCalls": 3,
+  "checkRuns": 6,
+  "checkRunsWithFailures": 2,
+  "subagentTokens": 668100,
+  "premiumRequests": 1,
+  "aiu": 17.55,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795869979293,
+      "end": 1795870254669,
+      "durationMs": 275384,
+      "toolCalls": 11,
+      "tokens": 290300,
+      "prompt": "Tu es l’un des deux exécutants. Implémente la règle de poids maximal et l’intégration. Lis briefs\\task-a.md en entier et respecte toutes ses contraintes. Périmè"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795869979296,
+      "end": 1795870304877,
+      "durationMs": 325593,
+      "toolCalls": 13,
+      "tokens": 377800,
+      "prompt": "Tu es l’un des deux exécutants. Implémente la règle de destination autorisée. Lis briefs\\task-a.md en entier et respecte toutes ses contraintes. Périmètre exclu"
+    }
+  ]
+}
