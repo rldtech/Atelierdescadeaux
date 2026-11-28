@@ -1,0 +1,16 @@
+{
+  "run": "D6",
+  "task": "D-LONG",
+  "validatedAt": "2026-11-28T14:57:59.387Z",
+  "checkPassed": true,
+  "acceptancePassed": true,
+  "acceptanceTotal": 42,
+  "acceptanceFailed": 0,
+  "acceptanceCasesPassed": 42,
+  "acceptanceCasesExpected": 42,
+  "failedTests": [],
+  "brokenSuites": [],
+  "protectedChanged": [],
+  "diffStat": "",
+  "passed": true
+}
