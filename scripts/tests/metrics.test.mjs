@@ -49,3 +49,25 @@ test("reports the selected model and coordinator phase durations", () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("does not report a validation time for a failed validation", () => {
+  const root = mkdtempSync(join(tmpdir(), "atelier-metrics-"));
+  try {
+    const time = (second) => new Date(Date.UTC(2026, 0, 1, 0, 0, second)).toISOString();
+    const trace = join(root, "events.jsonl");
+    const events = [
+      { type: "user.message", timestamp: time(0), data: { content: "start" } },
+      { type: "assistant.turn_start", timestamp: time(0), data: {} },
+      { type: "assistant.turn_end", timestamp: time(60), data: {} },
+    ];
+    writeFileSync(trace, events.map((e) => JSON.stringify(e)).join("\n"));
+    mkdirSync(join(root, "runs", "E1"), { recursive: true });
+    writeFileSync(join(root, "runs", "E1", "validation.json"), JSON.stringify({ passed: false, validatedAt: time(90) }));
+    execFileSync(process.execPath, [resolve("scripts/metrics.mjs"), "--run", "E1", "--events", trace, "--config", "solo"], { cwd: root });
+    const metrics = JSON.parse(readFileSync(join(root, "runs", "E1", "metrics.json"), "utf8"));
+    assert.equal(metrics.validated, false);
+    assert.equal(metrics.elapsedToValidatedMin, null);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

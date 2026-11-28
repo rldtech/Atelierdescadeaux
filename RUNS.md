@@ -50,6 +50,94 @@ n'appliquent l'échéance : l'opérateur doit surveiller et consigner les
 tentatives, les interventions et l'arrêt. Tester la mesure elle-même avec
 `node --test scripts\tests\metrics.test.mjs`.
 
+### Défi E : la grande tournée
+
+Le brief [`briefs/task-e.md`](briefs/task-e.md) décrit les ateliers
+indépendants. Les tailles initiales sont E-S : `customs`, `slots` ; E-M :
+ces deux ateliers plus `fuel`, `inventory`, `route`, `invoice` ; E-L : ces
+six ateliers plus `packing`, `weather`, `staffing`, `returns`, `messages`,
+`seals`. Chaque atelier n'a que son fichier et ses propres données ; le seul
+fichier à compléter en commun est l'index de réexports, fourni vide.
+
+**Calibrage préalable.** Un pilote solo non compté réalise E-L. Si son annonce
+de fin est inférieure à 20 minutes, augmenter les trois nombres d'ateliers
+du même facteur, sans introduire de couplage, puis refaire le pilote. Trois
+pilotes au maximum. Documenter leur durée, leurs validations, les changements
+et le facteur avant les runs comptés. Si le seuil n'est pas atteint après
+trois pilotes, ne pas lancer les runs comptés. Les tailles et le commit final
+doivent être figés avant le premier run compté.
+
+**Plan compté.** Deux solos et deux équipes par taille, dans l'ordre solo,
+équipe, solo, équipe : E-S1 à E-S4, E-M1 à E-M4 et E-L1 à E-L4. Si le
+quota impose une réduction, exécuter S puis L en priorité, puis M si possible,
+et signaler les runs manquants. Chaque run part du même tag `baseline-e` dans
+une session neuve, modèle `gpt-6.1-terra`, avec `npm ci` au début et une
+limite de 60 minutes depuis l'envoi du prompt. Ne pas exécuter les runs
+simultanément. L'équipe comprend un coordinateur et trois exécutants
+`general-purpose` ; contrairement aux défis A–D, le coordinateur ne réalise
+pas les modules. À la taille initiale E-S, deux exécutants ont chacun un
+module et le troisième n'en a pas ; cette limite doit être signalée.
+
+La mesure principale est le temps jusqu'à la première validation externe
+réussie. À l'échéance, conserver également le nombre de cas réussis, même
+si la solution n'est pas validée. Relever les AIU, l'activité cumulée, les
+phases de coordination, les reprises et les interventions humaines. Les
+suites et la référence restent hors des worktrees des agents actifs ; la
+validation s'effectue après leur mise au repos. En cas d'échec, ne transmettre
+aucun détail des cas cachés. Cette séparation n'est pas une barrière de
+sécurité entre processus utilisant le même compte Windows.
+
+À chaque annonce de fin, valider au repos. En cas d'échec et tant que la
+limite n'est pas atteinte, une relance standard est autorisée : « Validation
+externe échouée. Corrige selon le brief, sans modifier les fichiers
+protégés. » Noter son heure et toutes les autres interventions. Une validation
+commencée avant la limite et réussie compte ; sa fin donne le temps mesuré.
+À l'échéance, conserver un instantané du travail pour mesurer les cas réussis.
+Les cas, erreurs d'infrastructure et données indisponibles ne sont jamais
+présentés comme zéro par défaut.
+
+La validation s'exécute depuis le worktree au repos avec :
+
+```powershell
+node scripts/validate.mjs --task e-s --run E-S1 --acceptance <chemin-vers-les-suites>
+node scripts/metrics.mjs --run E-S1 --session <id-session> --config solo
+```
+
+Remplacer `e-s` par `e-m` ou `e-l` selon la taille.
+Le validateur E conserve les résultats agrégés sans laisser les noms des cas
+cachés dans le worktree ; il protège les fichiers de départ, à l'exception
+des réexports dans `src/tour/index.ts`. Il refuse du code dans cet index et
+les imports directs entre modules de la tournée. Ces contrôles ne prouvent
+pas l'absence de toute dépendance indirecte ou d'état partagé.
+
+**Prompts préenregistrés.** Remplacer `TAILLE` par `E-S`, `E-M` ou `E-L`.
+
+Solo :
+
+> Commence par lancer npm ci. Lis briefs/task-e.md et réalise la taille TAILLE.
+> Travaille seul, sans sous-agent. Analyse, code, teste et corrige jusqu'à
+> satisfaire le brief et `npm run check`. Ne pose une question que si tu es
+> réellement bloqué. Termine par un court résumé.
+
+Équipe :
+
+> Commence par lancer npm ci. Lis briefs/task-e.md et réalise la taille TAILLE.
+> Tu es coordinateur de trois exécutants general-purpose, modèle
+> gpt-6.1-terra. Répartis les modules aussi équitablement que possible entre
+> eux, lance exactement trois exécutants en parallèle, coordonne leurs réexports et vérifie
+> `npm run check`. À E-S, deux exécutants travaillent chacun sur un module ;
+> le troisième n'a pas de module et ne réalise aucune tâche. Tu ne fais pas l'implémentation toi-même,
+> sauf les réexports de l'index. Relance si nécessaire. Ne pose une question
+> que si tu es réellement bloqué. Termine par un court résumé.
+
+**Interprétation.** Pour revendiquer un avantage équipe à une taille, les
+quatre runs doivent être valides et chacun des deux temps équipe doit être
+inférieur à chacun des deux temps solo. Le premier niveau satisfaisant ce
+critère est le premier avantage observé, pas nécessairement un seuil localisé
+si les niveaux plus petits sont ambigus ou manquent. Rapporter tous les
+résultats, coûts et interventions ; deux répétitions ne permettent pas
+d'inférence statistique générale.
+
 ## Conditions communes
 
 - **Modèle** : le même partout, choisi explicitement dans la session (pas de mode Auto). Le noter ici : `MODEL = gpt-6.1-terra` (GPT-6.1 Terra). En configuration équipe, le coordinateur doit passer ce modèle explicitement aux sous-agents ; `metrics.mjs` liste les modèles réellement utilisés.

@@ -36,7 +36,9 @@ const isMain = (e) => !e.agentId;
 const userMessages = ofType("user.message").filter(isMain);
 const start = userMessages[0]?.t ?? events[0].t;
 const lastTurnEnd = ofType("assistant.turn_end").filter(isMain).at(-1)?.t ?? events.at(-1).t;
-const validatedAt = Date.parse(args["validated-at"] ?? validation?.validatedAt ?? "") || null;
+const validationTime = args["validated-at"] ?? (validation?.passed ? validation.validatedAt : null);
+const parsedValidationTime = Date.parse(validationTime ?? "");
+const validatedAt = Number.isFinite(parsedValidationTime) ? parsedValidationTime : null;
 
 // --- Main agent active time (sum of its turns) -----------------------------
 let mainActiveMs = 0;
