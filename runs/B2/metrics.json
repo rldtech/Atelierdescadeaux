@@ -1,0 +1,51 @@
+{
+  "run": "B2",
+  "config": "team",
+  "task": "B",
+  "session": "3959f502-d36b-49bb-a465-b9d37e07a508",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 9.1,
+  "elapsedToValidatedMin": 10.2,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 8.5,
+  "subagentActiveMin": 12,
+  "cumulativeActiveMin": 20.5,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 6,
+  "coordinationToolCalls": 5,
+  "coordinatorWaitMin": 0,
+  "toolCalls": 56,
+  "failedToolCalls": 0,
+  "editCalls": 6,
+  "checkRuns": 14,
+  "checkRunsWithFailures": 7,
+  "subagentTokens": 897205,
+  "premiumRequests": 1,
+  "aiu": 23.4,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795870016285,
+      "end": 1795870376574,
+      "durationMs": 360313,
+      "toolCalls": 14,
+      "tokens": 452463,
+      "prompt": "Tu es l’un des deux exécutants. Lis briefs\\task-b.md puis implémente devis, reçu et tests d’intégration. Périmètre exclusif d’écriture : src\\checkout.ts, src\\re"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795870016304,
+      "end": 1795870377210,
+      "durationMs": 360945,
+      "toolCalls": 16,
+      "tokens": 444742,
+      "prompt": "Tu es l’un des deux exécutants. Lis briefs\\task-b.md puis implémente uniquement le calcul de frais panier et ses tests. Périmètre exclusif d’écriture : src\\ship"
+    }
+  ]
+}
