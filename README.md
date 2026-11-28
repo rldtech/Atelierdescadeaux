@@ -8,7 +8,7 @@ Article associé : *Advent of Tech 2026, Onepoint* (lien ajouté à la publicati
 
 - `src/gift.ts` : un cadeau a un poids et une destination.
 - `src/zones.ts` : zones de livraison et tarifs.
-- `src/shipping.ts` : frais de livraison d'un cadeau.
+- `src/shipping.ts` : frais de livraison par zone et remise par panier.
 - `src/checkout.ts` et `src/receipt.ts` : devis et reçu d'un chargement de traîneau.
 - `src/rules/` : mécanisme de validation (sans règles au départ).
 

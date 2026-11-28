@@ -1,24 +1,16 @@
 import type { Gift } from "./gift.js";
-import { round2, shippingCost } from "./shipping.js";
-
-export interface QuoteLine {
-  giftId: string;
-  giftName: string;
-  cost: number;
-}
+import { basketShippingCost } from "./shipping.js";
+import type { Zone } from "./zones.js";
 
 export interface Quote {
-  lines: QuoteLine[];
+  giftCount: number;
+  byZone: Partial<Record<Zone, number>>;
+  subtotal: number;
+  discount: number;
   total: number;
 }
 
-/** Shipping quote for a sleigh load: today, every gift is shipped separately. */
+/** Shipping quote for a sleigh load. */
 export function quote(gifts: Gift[]): Quote {
-  const lines = gifts.map((gift) => ({
-    giftId: gift.id,
-    giftName: gift.name,
-    cost: shippingCost(gift),
-  }));
-  const total = round2(lines.reduce((sum, line) => sum + line.cost, 0));
-  return { lines, total };
+  return { giftCount: gifts.length, ...basketShippingCost(gifts) };
 }
