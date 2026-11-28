@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node scripts/validate.mjs --task a|b|c --run A1 --acceptance <dir-with-task-a-task-b-task-c>
+// Usage: node scripts/validate.mjs --task a|b|c|d-court|d-long --run A1 --acceptance <dir>
 // Runs from the root of a run worktree. Writes runs/<run>/validation.json.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,8 +11,15 @@ const args = Object.fromEntries(
 const task = (args.task ?? "").toLowerCase();
 const run = args.run;
 const acceptanceRoot = args.acceptance && resolve(args.acceptance);
-if (!["a", "b", "c"].includes(task) || !run || !acceptanceRoot) {
-  console.error("Usage: node scripts/validate.mjs --task a|b|c --run <id> --acceptance <dir>");
+if (!["a", "b", "c", "d-court", "d-long"].includes(task) || !run || !/^[\w-]+$/.test(run) || !acceptanceRoot) {
+  console.error("Usage: node scripts/validate.mjs --task a|b|c|d-court|d-long --run <id> --acceptance <dir>");
+  process.exit(2);
+}
+const isD = task.startsWith("d-");
+const baseline = isD ? "baseline-d" : "baseline";
+const suiteDir = join(acceptanceRoot, `task-${task}`);
+if (!existsSync(suiteDir) || existsSync("acceptance")) {
+  console.error("Acceptance suite missing or destination already exists; no files were removed.");
   process.exit(2);
 }
 
@@ -25,7 +32,7 @@ const PROTECTED = {
   ],
 };
 // Expected number of hidden cases: a suite that fails to load still counts its cases as failed.
-const EXPECTED_CASES = { a: 15, b: 13, c: 28 };
+const EXPECTED_CASES = { a: 15, b: 13, c: 28, "d-court": 18, "d-long": 42 };
 
 const sh = (cmd, cmdArgs) => {
   const started = Date.now();
@@ -41,11 +48,15 @@ const check = sh("npm", ["run", "check"]);
 writeFileSync(join(outDir, "check.log"), check.output);
 
 // 2. Hidden acceptance suite, copied in only for the duration of the validation.
-rmSync("acceptance", { recursive: true, force: true });
-cpSync(join(acceptanceRoot, `task-${task}`), "acceptance", { recursive: true });
 const reportFile = join(outDir, "acceptance.json");
-const acceptance = sh("npx", ["vitest", "run", "acceptance", "--reporter=json", `--outputFile=${reportFile}`]);
-rmSync("acceptance", { recursive: true, force: true });
+let acceptance;
+mkdirSync("acceptance");
+try {
+  cpSync(suiteDir, "acceptance", { recursive: true, force: false, errorOnExist: true });
+  acceptance = sh("npx", ["vitest", "run", "acceptance", "--reporter=json", `--outputFile=${reportFile}`]);
+} finally {
+  rmSync("acceptance", { recursive: true, force: true });
+}
 let report = null;
 if (existsSync(reportFile)) report = JSON.parse(readFileSync(reportFile, "utf8"));
 const failedTests = (report?.testResults ?? [])
@@ -58,10 +69,19 @@ const brokenSuites = (report?.testResults ?? [])
   .map((file) => `${file.name.split(/[\\/]/).pop()}: ${(file.message ?? "").split("\n")[0]}`);
 
 // 3. Files the brief forbids touching, compared with the baseline tag (new untracked files included).
-sh("git", ["add", "--all", "--intent-to-add"]);
-const diff = sh("git", ["diff", "--name-only", "baseline", "--", ...PROTECTED[task]]);
-const protectedChanged = diff.stdout.split(/\r?\n/).filter(Boolean);
-const stat = sh("git", ["diff", "--shortstat", "baseline", "--", ".", ":(exclude)runs"]).stdout.trim();
+if (!isD) sh("git", ["add", "--all", "--intent-to-add"]);
+const diff = sh("git", ["diff", "--name-only", baseline, "--", ...(isD ? [] : PROTECTED[task])]);
+if (diff.code !== 0) throw new Error(`Cannot compare protected files: ${diff.output}`);
+const untracked = isD ? sh("git", ["ls-files", "--others", "--exclude-standard"]) : null;
+if (untracked && untracked.code !== 0) throw new Error(`Cannot enumerate untracked files: ${untracked.output}`);
+const initialFiles = isD ? sh("git", ["ls-tree", "-r", "--name-only", baseline]) : null;
+if (initialFiles && initialFiles.code !== 0) throw new Error(`Cannot enumerate baseline files: ${initialFiles.output}`);
+const initial = new Set(initialFiles?.stdout.split(/\r?\n/).filter(Boolean));
+const changed = [...diff.stdout.split(/\r?\n/), ...(untracked?.stdout.split(/\r?\n/) ?? [])].filter(Boolean);
+const allowedNew = (file) => /^src\/rescue-[^/]+\.ts$/.test(file)
+  || /^tests\/rescue-[^/]+\.test\.ts$/.test(file) || file.startsWith("runs/");
+const protectedChanged = isD ? changed.filter((file) => initial.has(file) || !allowedNew(file)) : changed;
+const stat = sh("git", ["diff", "--shortstat", baseline, "--", ".", ":(exclude)runs"]).stdout.trim();
 
 const result = {
   run,

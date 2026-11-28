@@ -109,8 +109,11 @@ const subActiveMs = subagents.reduce((sum, s) => sum + s.durationMs, 0);
 
 // --- Usage ------------------------------------------------------------------
 const usage = ofType("session.usage_checkpoint").at(-1)?.data;
-const models = [...new Set([...calls.map((c) => c.model), ...subagents.map((s) => s.model)].filter(Boolean))];
+const selectedModel = ofType("session.start")[0]?.data?.selectedModel;
+const models = [...new Set([selectedModel, ...calls.map((c) => c.model), ...subagents.map((s) => s.model)].filter(Boolean))];
 const askUser = calls.filter((c) => c.name === "ask_user").length;
+const firstDelegation = calls.find((c) => isMain(c) && c.name === "task")?.start;
+const lastSubagentEnd = subagents.length ? Math.max(...subagents.map((s) => s.end)) : null;
 
 const metrics = {
   run,
@@ -130,11 +133,14 @@ const metrics = {
   parallelOverlapMin: min(overlapMs),
   coordinationToolCalls: coordCalls.length,
   coordinatorWaitMin: min(waitMs),
+  preparationToFirstDelegationMin: firstDelegation != null ? min(firstDelegation - start) : null,
+  afterLastSubagentToDoneMin: lastSubagentEnd != null ? min(Math.max(0, lastTurnEnd - lastSubagentEnd)) : null,
   toolCalls: calls.length,
   failedToolCalls: calls.filter((c) => c.success === false).length,
   editCalls: calls.filter((c) => EDIT_TOOLS.has(c.name)).length,
   checkRuns: checkRuns.length,
   checkRunsWithFailures: failedChecks.length,
+  checkDurationMin: min(checkRuns.reduce((sum, c) => sum + c.end - c.start, 0)),
   subagentTokens: subagents.reduce((sum, s) => sum + (s.tokens ?? 0), 0) || null,
   premiumRequests: usage?.totalPremiumRequests ?? null,
   aiu: usage?.totalNanoAiu != null ? Math.round(usage.totalNanoAiu / 1e7) / 100 : null,

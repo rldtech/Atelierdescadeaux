@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+
+test("reports the selected model and coordinator phase durations", () => {
+  const root = mkdtempSync(join(tmpdir(), "atelier-metrics-"));
+  try {
+    const time = (second) => new Date(Date.UTC(2026, 0, 1, 0, 0, second)).toISOString();
+    const event = (type, second, data) => ({ type, timestamp: time(second), data });
+    const events = [
+      event("session.start", 0, { selectedModel: "gpt-6.1-terra" }),
+      event("user.message", 0, { content: "start" }),
+      event("assistant.turn_start", 0, {}),
+      event("tool.execution_start", 10, { toolCallId: "t", toolName: "task", arguments: { mode: "background" } }),
+      event("subagent.started", 10, { toolCallId: "t" }),
+      event("tool.execution_complete", 11, { toolCallId: "t", success: true }),
+      event("subagent.completed", 40, { toolCallId: "t", model: "gpt-6.1-terra", durationMs: 30000 }),
+      event("tool.execution_start", 45, { toolCallId: "check", toolName: "powershell", arguments: { command: "npm run check" } }),
+      event("tool.execution_complete", 55, { toolCallId: "check", success: true }),
+      event("assistant.turn_end", 60, {}),
+      event("session.usage_checkpoint", 60, { totalNanoAiu: 2000000000 }),
+    ];
+    const trace = join(root, "events.jsonl");
+    writeFileSync(trace, events.map((e) => JSON.stringify(e)).join("\n"));
+    mkdirSync(join(root, "runs", "D1"), { recursive: true });
+    writeFileSync(join(root, "runs", "D1", "validation.json"), JSON.stringify({ passed: true, validatedAt: time(90) }));
+    execFileSync(process.execPath, [resolve("scripts/metrics.mjs"), "--run", "D1", "--events", trace, "--config", "team"], { cwd: root });
+    const metrics = JSON.parse(readFileSync(join(root, "runs", "D1", "metrics.json"), "utf8"));
+    assert.deepEqual(metrics.models, ["gpt-6.1-terra"]);
+    assert.equal(metrics.elapsedToValidatedMin, 1.5);
+    assert.equal(metrics.preparationToFirstDelegationMin, 0.2);
+    assert.equal(metrics.afterLastSubagentToDoneMin, 0.3);
+    assert.equal(metrics.checkDurationMin, 0.2);
+    assert.equal(metrics.aiu, 2);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

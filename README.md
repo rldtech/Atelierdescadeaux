@@ -31,6 +31,11 @@ Deux configurations, même brief, même modèle, même point de départ (tag `ba
 
 Le protocole complet, les prompts exacts et la règle d'arrêt sont dans [`RUNS.md`](RUNS.md). Chaque exécution est archivée sur une branche `run/<id>` avec sa validation, ses métriques et sa chronologie dans `runs/<id>/`.
 
+Le défi D « panne du traîneau », à deux paliers, est décrit dans
+[`briefs/task-d.md`](briefs/task-d.md) et son protocole préenregistré dans
+[`briefs/protocol-d.md`](briefs/protocol-d.md). Il n'établit aucun point de
+bascule tant que les exécutions n'ont pas été réalisées et validées.
+
 - `scripts/validate.mjs` lance `npm run check`, puis une suite d'acceptation **cachée** (inconnue des agents), et vérifie que les fichiers protégés n'ont pas bougé.
 - `scripts/metrics.mjs` extrait les mesures de la trace de session Copilot : temps écoulé, activité cumulée, parallélisme, coordination, reprises.
 

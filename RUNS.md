@@ -28,6 +28,28 @@ Différences avec A et B :
 - **Mesure principale** : cas cachés réussis à l'échéance (`acceptanceCasesPassed` / 28), puis temps jusqu'à la validation.
 - **Dépendances** : le prompt demande, dans les deux configurations, de commencer par `npm ci`.
 
+### Défi D : panne du traîneau
+
+Le brief [`briefs/task-d.md`](briefs/task-d.md) et le protocole préenregistré
+[`briefs/protocol-d.md`](briefs/protocol-d.md) font foi pour D : deux paliers,
+deux répétitions solo et deux équipe par palier, validation externe comme
+mesure principale. Le point de départ est le tag `baseline-d` ; les paliers
+court et long utilisent respectivement les suites `task-d-court` et
+`task-d-long`, conservées hors dépôt. Les runs partent tous du même commit.
+
+Après mise au repos du run, depuis son worktree :
+
+```powershell
+node scripts/validate.mjs --task d-court --run D1 --acceptance <chemin-vers-les-suites>
+node scripts/metrics.mjs --run D1 --session <id-session> --config solo
+```
+
+Remplacer `d-court` par `d-long` pour le palier long. La validation ne transmet
+pas de détails de cas cachés à l'agent. Les scripts ne lancent pas le run ni
+n'appliquent l'échéance : l'opérateur doit surveiller et consigner les
+tentatives, les interventions et l'arrêt. Tester la mesure elle-même avec
+`node --test scripts\tests\metrics.test.mjs`.
+
 ## Conditions communes
 
 - **Modèle** : le même partout, choisi explicitement dans la session (pas de mode Auto). Le noter ici : `MODEL = gpt-6.1-terra` (GPT-6.1 Terra). En configuration équipe, le coordinateur doit passer ce modèle explicitement aux sous-agents ; `metrics.mjs` liste les modèles réellement utilisés.
@@ -100,6 +122,8 @@ Ne pose une question que si tu es réellement bloqué. Termine par un court rés
 | `mainActiveMin` / `subagentActiveMin` / `cumulativeActiveMin` | activité de l'agent principal, des sous-agents, et leur somme (travail cumulé ≠ temps écoulé) |
 | `maxParallelSubagents` / `parallelOverlapMin` | sous-agents simultanés au maximum, et durée pendant laquelle au moins deux tournaient |
 | `coordinationToolCalls` / `coordinatorWaitMin` | appels `task`/`read_agent`/`write_agent` du coordinateur et temps passé à attendre |
+| `preparationToFirstDelegationMin` / `afterLastSubagentToDoneMin` | du prompt à la première délégation / de la fin du dernier exécutant à la fin du coordinateur ; la seconde période peut inclure vérification et intégration |
+| `checkDurationMin` | durée cumulée des commandes de vérification détectées dans la trace |
 | `checkRuns` / `checkRunsWithFailures` | vérifications lancées et vérifications en échec (reprises) |
 | `subagentTokens` / `premiumRequests` / `aiu` | consommation, si la trace l'expose ; vide sinon = « non mesuré » |
 
