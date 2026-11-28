@@ -1,0 +1,54 @@
+{
+  "run": "D3",
+  "config": "team",
+  "task": "D-COURT",
+  "session": "a8f30e07-598b-46d6-ab39-d8ca04767dd8",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 3.8,
+  "elapsedToValidatedMin": 4.2,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 1.9,
+  "subagentActiveMin": 4.1,
+  "cumulativeActiveMin": 5.9,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 1.7,
+  "coordinationToolCalls": 4,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.1,
+  "afterLastSubagentToDoneMin": 0.3,
+  "toolCalls": 35,
+  "failedToolCalls": 0,
+  "editCalls": 3,
+  "checkRuns": 5,
+  "checkRunsWithFailures": 1,
+  "checkDurationMin": 0.9,
+  "subagentTokens": 734709,
+  "premiumRequests": 1,
+  "aiu": 17.78,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795876367800,
+      "end": 1795876472261,
+      "durationMs": 104472,
+      "toolCalls": 11,
+      "tokens": 302026,
+      "prompt": "Réalise la partie journal du palier COURT de briefs\\task-d.md dans le dépôt courant. Lis le brief intégralement et respecte toutes ses restrictions : ne modifie"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795876367793,
+      "end": 1795876507787,
+      "durationMs": 139999,
+      "toolCalls": 10,
+      "tokens": 432683,
+      "prompt": "Réalise la partie moteur et validation du palier COURT de briefs\\task-d.md dans le dépôt courant. Lis le brief intégralement et respecte toutes ses restrictions"
+    }
+  ]
+}
