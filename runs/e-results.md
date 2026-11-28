@@ -21,3 +21,13 @@ Le pilote est non compté et son annonce initiale est inférieure au seuil
 de 20 minutes. Conformément au protocole, les tailles doivent être augmentées
 du même facteur avant un nouveau pilote. Aucune comparaison solo-équipe ne
 peut encore être conclue.
+
+## Préparation du deuxième pilote
+
+Facteur retenu : ×2, soit 4, 12 et 24 ateliers. Préparation en cours :
+`permits` et `reservations` sont spécifiés et disposent chacun de 18 cas
+cachés et d'une référence indépendante. Dix autres ateliers, leur référence,
+leurs suites et l'adaptation du validateur restent nécessaires avant de
+figer la nouvelle baseline et de lancer le pilote 2. Les tailles et le
+validateur du commit `d9964ab` restent ceux du pilote 1 : ne pas les utiliser
+pour ce deuxième pilote.

@@ -270,3 +270,40 @@ Refuser un scellé pour la première raison applicable : émission après `today
 (`checksum`) ; sinon `valid`. Les dates de début et d'expiration sont
 inclusives. Chaque ligne contient le contrôle calculé, même si le scellé
 est invalide, et suit l'ordre d'entrée. `validCount` compte les lignes valides.
+
+## Autorisations de passage
+
+```ts
+export function assignPermits(
+  permits: BorderPermit[], crossings: BorderCrossing[],
+): TourResult<PermitPlan, PermitsError>;
+```
+
+Dans `src/tour/permits.ts`. Les zones suivent les mêmes règles que les SKU.
+Les dates sont entières de 0 à 100 000 ; début et fin d'autorisation sont
+inclusifs, avec début inférieur ou égal à fin. Chaque autorisation dispose
+de 0 à 1000 passages. Traiter les passages dans leur ordre d'entrée et
+choisir parmi les autorisations de même zone, valables ce jour et disposant
+encore d'un passage, celle qui expire le plus tôt puis de plus petit id.
+Décrémenter sa capacité ; sinon rejeter le passage. Les affectations et refus
+suivent leur ordre de traitement ; `remaining` contient toutes les
+autorisations dans leur ordre d'entrée, même lorsqu'elles sont épuisées.
+Des identifiants identiques entre les deux tableaux sont autorisés.
+
+## Réservation des relais
+
+```ts
+export function reserveRest(
+  stations: RestStation[], requests: RestRequest[],
+): TourResult<ReservationPlan, ReservationError>;
+```
+
+Dans `src/tour/reservations.ts`. Les horaires sont entiers de 0 à 100 000 ;
+chaque intervalle est semi-ouvert avec début strictement avant fin. Les
+capacités vont de 0 à 1000, les tailles des groupes de 1 à 1000 et les
+priorités de -1000 à 1000. Traiter les demandes par priorité décroissante
+puis id croissant. Choisir la station de plus petit id ouverte pendant tout
+le séjour et dont la capacité n'est jamais dépassée par les réservations déjà
+acceptées, y compris les groupes partiellement chevauchants. Des séjours
+adjacents ne se chevauchent pas. Une demande refusée ne consomme rien.
+`reservations` et `rejected` suivent l'ordre de traitement.

@@ -195,3 +195,41 @@ export interface SealReport {
   seals: { id: string; checksum: number; valid: boolean; reason: "valid" | "future" | "expired" | "checksum" }[];
   validCount: number;
 }
+
+export type PermitsError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface BorderPermit {
+  id: string;
+  zone: string;
+  beginsDay: number;
+  endsDay: number;
+  entries: number;
+}
+export interface BorderCrossing {
+  id: string;
+  zone: string;
+  day: number;
+}
+export interface PermitPlan {
+  crossings: { crossingId: string; permitId: string }[];
+  rejected: string[];
+  remaining: { permitId: string; entries: number }[];
+}
+
+export type ReservationError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface RestStation {
+  id: string;
+  capacity: number;
+  opensAt: number;
+  closesAt: number;
+}
+export interface RestRequest {
+  id: string;
+  start: number;
+  end: number;
+  partySize: number;
+  priority: number;
+}
+export interface ReservationPlan {
+  reservations: { requestId: string; stationId: string }[];
+  rejected: string[];
+}
