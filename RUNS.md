@@ -119,12 +119,13 @@ Ne pose une question que si tu es réellement bloqué. Termine par un court rés
 | `validated` | résultat de `validate.mjs` |
 | `acceptanceCasesPassed` | (dans `validation.json`) cas cachés réussis, sur le total attendu |
 | `humanInterventions` | messages humains après le prompt, plus les `ask_user` |
-| `mainActiveMin` / `subagentActiveMin` / `cumulativeActiveMin` | activité de l'agent principal, des sous-agents, et leur somme (travail cumulé ≠ temps écoulé) |
+| `mainActiveMin` / `subagentActiveMin` / `cumulativeActiveMin` | somme des durées des tours complets, reprises comprises, du coordinateur et des exécutants (travail cumulé ≠ temps écoulé ; ce n'est pas du temps CPU) |
 | `maxParallelSubagents` / `parallelOverlapMin` | sous-agents simultanés au maximum, et durée pendant laquelle au moins deux tournaient |
 | `coordinationToolCalls` / `coordinatorWaitMin` | appels `task`/`read_agent`/`write_agent` du coordinateur et temps passé à attendre |
-| `preparationToFirstDelegationMin` / `afterLastSubagentToDoneMin` | du prompt à la première délégation / de la fin du dernier exécutant à la fin du coordinateur ; la seconde période peut inclure vérification et intégration |
+| `delegationDurationMin` | durée cumulée des appels `task` et `write_agent` ; ne comprend pas le travail des exécutants |
+| `preparationToFirstDelegationMin` / `afterLastSubagentToDoneMin` | du prompt à la première délégation / de la fin du dernier tour d'exécutant, reprises comprises, à la fin du coordinateur ; la seconde période peut inclure vérification et intégration |
 | `checkDurationMin` | durée cumulée des commandes de vérification détectées dans la trace |
 | `checkRuns` / `checkRunsWithFailures` | vérifications lancées et vérifications en échec (reprises) |
-| `subagentTokens` / `premiumRequests` / `aiu` | consommation, si la trace l'expose ; vide sinon = « non mesuré » |
+| `subagentTokens` / `premiumRequests` / `aiu` | tokens entrée + sortie des exécutants, reprises comprises ; requêtes et AIU de la session entière ; vide sinon = « non mesuré » |
 
 `runs/<run>/timeline.md` donne la chronologie (délégations, vérifications, attentes) pour choisir les extraits de traces de l'article.

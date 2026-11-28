@@ -16,8 +16,14 @@ test("reports the selected model and coordinator phase durations", () => {
       event("assistant.turn_start", 0, {}),
       event("tool.execution_start", 10, { toolCallId: "t", toolName: "task", arguments: { mode: "background" } }),
       event("subagent.started", 10, { toolCallId: "t" }),
-      event("tool.execution_complete", 11, { toolCallId: "t", success: true }),
-      event("subagent.completed", 40, { toolCallId: "t", model: "gpt-6.1-terra", durationMs: 30000 }),
+      event("tool.execution_complete", 20, { toolCallId: "t", success: true }),
+      { ...event("assistant.turn_start", 10, {}), agentId: "worker" },
+      { ...event("assistant.turn_end", 40, {}), agentId: "worker" },
+      { ...event("subagent.completed", 40, { toolCallId: "t", model: "gpt-6.1-terra", durationMs: 30000 }), agentId: "worker" },
+      { ...event("user.message", 44, { content: "follow up" }), agentId: "worker" },
+      { ...event("assistant.turn_start", 45, {}), agentId: "worker" },
+      { ...event("assistant.turn_end", 50, {}), agentId: "worker" },
+      { ...event("session.usage_record", 50, { usage: { inputTokens: 10, outputTokens: 3 } }), agentId: "worker" },
       event("tool.execution_start", 45, { toolCallId: "check", toolName: "powershell", arguments: { command: "npm run check" } }),
       event("tool.execution_complete", 55, { toolCallId: "check", success: true }),
       event("assistant.turn_end", 60, {}),
@@ -32,7 +38,11 @@ test("reports the selected model and coordinator phase durations", () => {
     assert.deepEqual(metrics.models, ["gpt-6.1-terra"]);
     assert.equal(metrics.elapsedToValidatedMin, 1.5);
     assert.equal(metrics.preparationToFirstDelegationMin, 0.2);
-    assert.equal(metrics.afterLastSubagentToDoneMin, 0.3);
+    assert.equal(metrics.delegationDurationMin, 0.2);
+    assert.equal(metrics.afterLastSubagentToDoneMin, 0.2);
+    assert.equal(metrics.subagentActiveMin, 0.6);
+    assert.equal(metrics.subagentTokens, 13);
+    assert.match(readFileSync(join(root, "runs", "D1", "timeline.md"), "utf8"), /reprise.*worker/);
     assert.equal(metrics.checkDurationMin, 0.2);
     assert.equal(metrics.aiu, 2);
   } finally {

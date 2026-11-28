@@ -74,6 +74,8 @@ const failedChecks = checkRuns.filter((c) => c.success === false || FAILURE.test
 const EDIT_TOOLS = new Set(["edit", "create", "apply_patch"]);
 const COORD_TOOLS = new Set(["task", "read_agent", "write_agent", "list_agents"]);
 const coordCalls = calls.filter((c) => isMain(c) && COORD_TOOLS.has(c.name));
+const delegationMs = coordCalls.filter((c) => c.name === "task" || c.name === "write_agent")
+  .reduce((sum, c) => sum + c.end - c.start, 0);
 const waitMs = coordCalls
   .filter((c) => c.name === "read_agent" || (c.name === "task" && c.args.mode !== "background"))
   .reduce((sum, c) => sum + (c.end - c.start), 0);
@@ -94,7 +96,17 @@ const subagents = ofType("subagent.completed").map((e) => {
     prompt: String(calls.find((c) => c.id === e.data.toolCallId)?.args.prompt ?? "").slice(0, 160),
   };
 });
-const boundaries = subagents.flatMap((s) => [[s.start, 1], [s.end, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+const openSubTurns = new Map();
+const subTurns = [];
+for (const e of events.filter((event) => event.agentId)) {
+  if (e.type === "assistant.turn_start") openSubTurns.set(e.agentId, e.t);
+  if (e.type === "assistant.turn_end" && openSubTurns.has(e.agentId)) {
+    subTurns.push({ start: openSubTurns.get(e.agentId), end: e.t, agentId: e.agentId });
+    openSubTurns.delete(e.agentId);
+  }
+}
+const activeIntervals = subTurns.length ? subTurns : subagents;
+const boundaries = activeIntervals.flatMap((s) => [[s.start, 1], [s.end, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 let running = 0;
 let maxParallel = 0;
 let overlapMs = 0;
@@ -105,7 +117,7 @@ for (const [t, delta] of boundaries) {
   maxParallel = Math.max(maxParallel, running);
   previous = t;
 }
-const subActiveMs = subagents.reduce((sum, s) => sum + s.durationMs, 0);
+const subActiveMs = activeIntervals.reduce((sum, s) => sum + s.end - s.start, 0);
 
 // --- Usage ------------------------------------------------------------------
 const usage = ofType("session.usage_checkpoint").at(-1)?.data;
@@ -113,7 +125,12 @@ const selectedModel = ofType("session.start")[0]?.data?.selectedModel;
 const models = [...new Set([selectedModel, ...calls.map((c) => c.model), ...subagents.map((s) => s.model)].filter(Boolean))];
 const askUser = calls.filter((c) => c.name === "ask_user").length;
 const firstDelegation = calls.find((c) => isMain(c) && c.name === "task")?.start;
-const lastSubagentEnd = subagents.length ? Math.max(...subagents.map((s) => s.end)) : null;
+const ends = [...subagents.map((s) => s.end), ...subTurns.map((s) => s.end)];
+const lastSubagentEnd = ends.length ? Math.max(...ends) : null;
+const subUsage = ofType("session.usage_record").filter((e) => e.agentId && e.data?.usage);
+const subagentTokens = subUsage.length
+  ? subUsage.reduce((sum, e) => sum + (e.data.usage.inputTokens ?? 0) + (e.data.usage.outputTokens ?? 0), 0)
+  : null;
 
 const metrics = {
   run,
@@ -128,10 +145,11 @@ const metrics = {
   mainActiveMin: min(mainActiveMs),
   subagentActiveMin: min(subActiveMs),
   cumulativeActiveMin: min(mainActiveMs + subActiveMs),
-  subagentsLaunched: subagents.length,
+  subagentsLaunched: subStarted.size,
   maxParallelSubagents: maxParallel,
   parallelOverlapMin: min(overlapMs),
   coordinationToolCalls: coordCalls.length,
+  delegationDurationMin: min(delegationMs),
   coordinatorWaitMin: min(waitMs),
   preparationToFirstDelegationMin: firstDelegation != null ? min(firstDelegation - start) : null,
   afterLastSubagentToDoneMin: lastSubagentEnd != null ? min(Math.max(0, lastTurnEnd - lastSubagentEnd)) : null,
@@ -141,7 +159,7 @@ const metrics = {
   checkRuns: checkRuns.length,
   checkRunsWithFailures: failedChecks.length,
   checkDurationMin: min(checkRuns.reduce((sum, c) => sum + c.end - c.start, 0)),
-  subagentTokens: subagents.reduce((sum, s) => sum + (s.tokens ?? 0), 0) || null,
+  subagentTokens,
   premiumRequests: usage?.totalPremiumRequests ?? null,
   aiu: usage?.totalNanoAiu != null ? Math.round(usage.totalNanoAiu / 1e7) / 100 : null,
 };
@@ -149,12 +167,16 @@ writeFileSync(join(outDir, "metrics.json"), `${JSON.stringify({ ...metrics, suba
 
 // --- Timeline, to pick trace excerpts for the article ----------------------
 const at = (t) => `+${min(t - start).toFixed(1)} min`;
+const initialEnds = new Map(ofType("subagent.completed").filter((e) => e.agentId).map((e) => [e.agentId, e.t]));
+const resumptions = ofType("user.message").filter((e) =>
+  e.agentId && initialEnds.has(e.agentId) && e.t > initialEnds.get(e.agentId));
 const rows = [
   ...userMessages.map((e) => [e.t, "👤 user", String(e.data.content).slice(0, 120).replace(/\s+/g, " ")]),
   ...subagents.flatMap((s) => [
     [s.start, `🧝 start ${s.name}`, s.prompt.replace(/\s+/g, " ")],
-    [s.end, `🧝 end ${s.name}`, `${min(s.durationMs)} min, ${s.toolCalls ?? "?"} tool calls, ${s.tokens ?? "?"} tokens`],
+    [s.end, `🧝 initial end ${s.name}`, `${min(s.durationMs)} min, ${s.toolCalls ?? "?"} tool calls, ${s.tokens ?? "?"} tokens`],
   ]),
+  ...resumptions.map((e) => [e.t, "↪️ reprise", `exécutant ${e.agentId}`]),
   ...checkRuns.map((c) => [c.start, failedChecks.includes(c) ? "❌ check" : "✅ check", `${c.agentId ? "sub-agent" : "main"}: ${String(c.args.command).slice(0, 100)}`]),
   ...coordCalls.map((c) => [c.start, `📨 ${c.name}`, `${min(c.end - c.start)} min`]),
 ].sort((a, b) => a[0] - b[0]);
