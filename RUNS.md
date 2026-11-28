@@ -11,9 +11,26 @@ Quatre exécutions : 2 tâches × 2 configurations. Chaque exécution part du ta
 
 Version plus crédible : refaire les quatre (A3, A4, B3, B4) en inversant l'ordre des configurations.
 
+### Défi C : une tâche plus grosse
+
+Pour contraster « petite tâche » et « défi plus gros », la tâche C (plan de chargement du traîneau : mise en colis, tarification, manifeste) est exécutée deux fois par configuration.
+
+| Run | Tâche | Configuration |
+| --- | --- | --- |
+| C1 | C (manifeste, trois modules liés) | agent seul |
+| C2 | C | coordinateur et 2 exécutants |
+| C3 | C | agent seul |
+| C4 | C | coordinateur et 2 exécutants |
+
+Différences avec A et B :
+
+- **Règle d'arrêt** : validation externe réussie, ou **45 minutes** depuis l'envoi du prompt.
+- **Mesure principale** : cas cachés réussis à l'échéance (`acceptanceCasesPassed` / 28), puis temps jusqu'à la validation.
+- **Dépendances** : le prompt demande, dans les deux configurations, de commencer par `npm ci`.
+
 ## Conditions communes
 
-- **Modèle** : le même partout, choisi explicitement dans la session (pas de mode Auto). Le noter ici : `MODEL = ________`. En configuration équipe, le coordinateur doit passer ce modèle explicitement aux sous-agents ; `metrics.mjs` liste les modèles réellement utilisés.
+- **Modèle** : le même partout, choisi explicitement dans la session (pas de mode Auto). Le noter ici : `MODEL = gpt-6.1-terra` (GPT-6.1 Terra). En configuration équipe, le coordinateur doit passer ce modèle explicitement aux sous-agents ; `metrics.mjs` liste les modèles réellement utilisés.
 - **Mode** : autopilot, mêmes permissions et mêmes outils.
 - **Règle d'arrêt** : validation externe réussie, ou **30 minutes** depuis l'envoi du prompt.
 - **Pas de mémoire** : nouvelle session à chaque run ; pas de `AGENTS.md` ni de `copilot-instructions.md` dans le dépôt ; supprimer les mémoires créées pendant un run avant le suivant.
@@ -48,9 +65,9 @@ Toute autre intervention (clarification, déblocage, permission) est consignée 
 
 ## Prompts
 
-Remplacer `X` par `a` ou `b`, et `MODEL` par le modèle choisi.
+Remplacer `X` par `a`, `b` ou `c`, et `MODEL` par le modèle choisi. Pour la tâche C, la première ligne du prompt est précédée de : `Commence par lancer npm ci.`
 
-### Configuration « agent seul » (A1, B1)
+### Configuration « agent seul » (A1, B1, C1, C3)
 
 ```text
 Lis briefs/task-X.md et réalise la tâche décrite.
@@ -59,7 +76,7 @@ Analyse, code, teste et corrige jusqu'à ce que `npm run check` passe et que tou
 Ne pose une question que si tu es réellement bloqué. Termine par un court résumé de ce que tu as fait.
 ```
 
-### Configuration « équipe » (A2, B2)
+### Configuration « équipe » (A2, B2, C2, C4)
 
 ```text
 Lis briefs/task-X.md. Tu es le coordinateur d'une équipe de deux exécutants.
@@ -78,6 +95,7 @@ Ne pose une question que si tu es réellement bloqué. Termine par un court rés
 | `elapsedToDoneMin` | du prompt au dernier tour de l'agent principal (« terminé » annoncé) |
 | `elapsedToValidatedMin` | du prompt à la validation externe réussie : **mesure principale** |
 | `validated` | résultat de `validate.mjs` |
+| `acceptanceCasesPassed` | (dans `validation.json`) cas cachés réussis, sur le total attendu |
 | `humanInterventions` | messages humains après le prompt, plus les `ask_user` |
 | `mainActiveMin` / `subagentActiveMin` / `cumulativeActiveMin` | activité de l'agent principal, des sous-agents, et leur somme (travail cumulé ≠ temps écoulé) |
 | `maxParallelSubagents` / `parallelOverlapMin` | sous-agents simultanés au maximum, et durée pendant laquelle au moins deux tournaient |

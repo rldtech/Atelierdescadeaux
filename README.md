@@ -19,10 +19,10 @@ npm run check   # typecheck et tests
 
 ## L'expérience
 
-| | Tâche A : plutôt indépendante | Tâche B : plus couplée |
-| --- | --- | --- |
-| Brief | [`briefs/task-a.md`](briefs/task-a.md) : deux règles de validation | [`briefs/task-b.md`](briefs/task-b.md) : frais par panier |
-| Couplage | deux fichiers séparés, une seule ligne d'intégration | calcul, devis, reçu et tests évoluent ensemble |
+| | Tâche A : plutôt indépendante | Tâche B : plus couplée | Défi C : plus gros |
+| --- | --- | --- | --- |
+| Brief | [`briefs/task-a.md`](briefs/task-a.md) : deux règles de validation | [`briefs/task-b.md`](briefs/task-b.md) : frais par panier | [`briefs/task-c.md`](briefs/task-c.md) : plan de chargement du traîneau |
+| Couplage | deux fichiers séparés, une seule ligne d'intégration | calcul, devis, reçu et tests évoluent ensemble | trois modules reliés par des types imposés, nombreux cas limites |
 
 Deux configurations, même brief, même modèle, même point de départ (tag `baseline`) :
 
@@ -36,4 +36,4 @@ Le protocole complet, les prompts exacts et la règle d'arrêt sont dans [`RUNS.
 
 La suite d'acceptation est publiée sur la branche `acceptance` une fois les exécutions terminées.
 
-> Quatre exécutions permettent de raconter des observations, pas d'établir qu'une architecture est supérieure en général.
+> Huit exécutions (A et B une fois, C deux fois par configuration) permettent de raconter des observations, pas d'établir qu'une architecture est supérieure en général.

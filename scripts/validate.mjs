@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node scripts/validate.mjs --task a|b --run A1 --acceptance <dir-with-task-a-and-task-b>
+// Usage: node scripts/validate.mjs --task a|b|c --run A1 --acceptance <dir-with-task-a-task-b-task-c>
 // Runs from the root of a run worktree. Writes runs/<run>/validation.json.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,15 +11,21 @@ const args = Object.fromEntries(
 const task = (args.task ?? "").toLowerCase();
 const run = args.run;
 const acceptanceRoot = args.acceptance && resolve(args.acceptance);
-if (!["a", "b"].includes(task) || !run || !acceptanceRoot) {
-  console.error("Usage: node scripts/validate.mjs --task a|b --run <id> --acceptance <dir>");
+if (!["a", "b", "c"].includes(task) || !run || !acceptanceRoot) {
+  console.error("Usage: node scripts/validate.mjs --task a|b|c --run <id> --acceptance <dir>");
   process.exit(2);
 }
 
 const PROTECTED = {
   a: ["tests/shipping.test.ts", "tests/checkout.test.ts", "tests/rules.test.ts", "src/shipping.ts", "src/checkout.ts", "src/receipt.ts"],
   b: ["src/zones.ts", "src/rules"],
+  c: [
+    "src/zones.ts", "src/shipping.ts", "src/checkout.ts", "src/receipt.ts", "src/rules",
+    "tests/shipping.test.ts", "tests/checkout.test.ts", "tests/rules.test.ts",
+  ],
 };
+// Expected number of hidden cases: a suite that fails to load still counts its cases as failed.
+const EXPECTED_CASES = { a: 15, b: 13, c: 28 };
 
 const sh = (cmd, cmdArgs) => {
   const started = Date.now();
@@ -65,17 +71,20 @@ const result = {
   acceptancePassed: acceptance.code === 0 && report !== null && failedTests.length === 0 && brokenSuites.length === 0,
   acceptanceTotal: report?.numTotalTests ?? null,
   acceptanceFailed: report?.numFailedTests ?? null,
+  acceptanceCasesPassed: Math.max(0, (report?.numPassedTests ?? 0)),
+  acceptanceCasesExpected: EXPECTED_CASES[task],
   failedTests,
   brokenSuites,
   protectedChanged,
   diffStat: stat,
 };
+result.acceptancePassed &&= result.acceptanceCasesPassed === result.acceptanceCasesExpected;
 result.passed = result.checkPassed && result.acceptancePassed && protectedChanged.length === 0;
 writeFileSync(join(outDir, "validation.json"), `${JSON.stringify(result, null, 2)}\n`);
 
 console.log(`${run} · task ${result.task} · ${result.passed ? "VALIDATED" : "NOT VALIDATED"}`);
 console.log(`  npm run check: ${result.checkPassed ? "ok" : "FAILED (see check.log)"}`);
-console.log(`  acceptance: ${result.acceptanceTotal ?? "?"} tests, ${result.acceptanceFailed ?? "?"} failed`);
+console.log(`  acceptance: ${result.acceptanceTotal ?? "?"} tests, ${result.acceptanceFailed ?? "?"} failed · ${result.acceptanceCasesPassed}/${result.acceptanceCasesExpected} cases passed`);
 for (const name of failedTests) console.log(`    ✗ ${name}`);
 for (const suite of brokenSuites) console.log(`    ✗ suite failed to load: ${suite}`);
 if (protectedChanged.length) console.log(`  protected files changed: ${protectedChanged.join(", ")}`);
