@@ -53,8 +53,8 @@ tentatives, les interventions et l'arrêt. Tester la mesure elle-même avec
 ### Défi E : la grande tournée
 
 Le brief [`briefs/task-e.md`](briefs/task-e.md) décrit les ateliers
-indépendants. Les tailles initiales étaient 2/6/12. Après le premier pilote
-à 6,7 minutes, elles sont augmentées proportionnellement par un facteur 2,
+indépendants. Les tailles initiales étaient 2/6/12. Après le premier pilote,
+elles sont augmentées proportionnellement par un facteur 2,
 à 4/12/24, selon les listes du brief. Chaque atelier n'a que son fichier
 et ses propres données ; le seul fichier à compléter en commun est l'index
 de réexports, fourni vide.
