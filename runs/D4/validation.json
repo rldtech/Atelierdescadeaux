@@ -1,0 +1,16 @@
+{
+  "run": "D4",
+  "task": "D-COURT",
+  "validatedAt": "2026-11-28T14:40:19.957Z",
+  "checkPassed": true,
+  "acceptancePassed": true,
+  "acceptanceTotal": 18,
+  "acceptanceFailed": 0,
+  "acceptanceCasesPassed": 18,
+  "acceptanceCasesExpected": 18,
+  "failedTests": [],
+  "brokenSuites": [],
+  "protectedChanged": [],
+  "diffStat": "",
+  "passed": true
+}
