@@ -1,0 +1,65 @@
+{
+  "run": "E-L4",
+  "config": "team",
+  "task": "E-L",
+  "session": "b370204d-b585-4dd8-8e4f-1620c74f0a49",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 6.7,
+  "elapsedToValidatedMin": 7.2,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 6.5,
+  "subagentActiveMin": 11,
+  "cumulativeActiveMin": 17.5,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 3.7,
+  "coordinationToolCalls": 6,
+  "delegationDurationMin": 0.3,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1,
+  "afterLastSubagentToDoneMin": 1.6,
+  "toolCalls": 67,
+  "failedToolCalls": 0,
+  "editCalls": 13,
+  "checkRuns": 11,
+  "checkRunsWithFailures": 1,
+  "checkDurationMin": 2.1,
+  "subagentTokens": 1520443,
+  "premiumRequests": 1,
+  "aiu": 40.99,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795897090610,
+      "end": 1795897299297,
+      "durationMs": 208690,
+      "toolCalls": 11,
+      "tokens": 479673,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-L. ... Répartis les modules aussi équitablement que possible entre eux ... coordonne leurs"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795897090608,
+      "end": 1795897322766,
+      "durationMs": 232160,
+      "toolCalls": 15,
+      "tokens": 486635,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-L. ... Répartis les modules aussi équitablement que possible entre eux ... coordonne leurs"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795897090633,
+      "end": 1795897331353,
+      "durationMs": 240746,
+      "toolCalls": 14,
+      "tokens": 554135,
+      "prompt": "L'utilisateur demande : « Lis briefs/task-e.md et réalise la taille E-L. ... Répartis les modules aussi équitablement que possible entre eux ... coordonne leurs"
+    }
+  ]
+}
