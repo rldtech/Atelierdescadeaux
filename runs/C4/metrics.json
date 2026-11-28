@@ -1,0 +1,51 @@
+{
+  "run": "C4",
+  "config": "team",
+  "task": "C",
+  "session": "a5e58f6a-b274-4659-9851-0dfe27e34ae4",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 8.6,
+  "elapsedToValidatedMin": 10.5,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 5.4,
+  "subagentActiveMin": 8.7,
+  "cumulativeActiveMin": 14,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 3.9,
+  "coordinationToolCalls": 4,
+  "coordinatorWaitMin": 0,
+  "toolCalls": 49,
+  "failedToolCalls": 0,
+  "editCalls": 6,
+  "checkRuns": 4,
+  "checkRunsWithFailures": 0,
+  "subagentTokens": 759012,
+  "premiumRequests": 1,
+  "aiu": 21.04,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795872893691,
+      "end": 1795873129570,
+      "durationMs": 235884,
+      "toolCalls": 14,
+      "tokens": 303997,
+      "prompt": "Tu es l'exécutant 1 d'une équipe de deux. Lis intégralement briefs\\task-c.md et implémente le périmètre suivant uniquement : src\\gift.ts (champ Gift.fragile opt"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795872893867,
+      "end": 1795873177800,
+      "durationMs": 284113,
+      "toolCalls": 10,
+      "tokens": 455015,
+      "prompt": "Tu es l'exécutant 2 d'une équipe de deux. Lis intégralement briefs\\task-c.md et implémente uniquement les nouveaux src\\pricing.ts, src\\manifest.ts, les exports "
+    }
+  ]
+}
