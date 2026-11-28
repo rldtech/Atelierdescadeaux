@@ -7,8 +7,3 @@
 | +6.4 min | ✅ check | main: npm run check |
 | +7.8 min | 👤 user | Validation externe échouée. Corrige selon le brief, sans modifier les fichiers protégés. |
 | +8.8 min | ✅ check | main: npm run check |
-| +9.2 min | 👤 user |  |
-| +9.4 min | 👤 user |  |
-| +9.6 min | 👤 user |  |
-| +10.9 min | 👤 user |  |
-| +11.9 min | 👤 user |  |

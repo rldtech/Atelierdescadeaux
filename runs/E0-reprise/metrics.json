@@ -9,7 +9,7 @@
   "elapsedToDoneMin": 13.2,
   "elapsedToValidatedMin": 14.5,
   "validated": true,
-  "humanInterventions": 6,
+  "humanInterventions": 1,
   "mainActiveMin": 11.4,
   "subagentActiveMin": 0,
   "cumulativeActiveMin": 11.4,
