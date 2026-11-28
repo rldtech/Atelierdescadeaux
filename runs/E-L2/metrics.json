@@ -1,0 +1,65 @@
+{
+  "run": "E-L2",
+  "config": "team",
+  "task": "E-L",
+  "session": "ba9975cc-fcc4-4b7b-b0fc-2bef033e74ad",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 5.6,
+  "elapsedToValidatedMin": 6.1,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 2.2,
+  "subagentActiveMin": 9.8,
+  "cumulativeActiveMin": 11.9,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 3,
+  "coordinationToolCalls": 6,
+  "delegationDurationMin": 0.3,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.4,
+  "afterLastSubagentToDoneMin": 0.3,
+  "toolCalls": 57,
+  "failedToolCalls": 0,
+  "editCalls": 13,
+  "checkRuns": 8,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 1.2,
+  "subagentTokens": 1471240,
+  "premiumRequests": 1,
+  "aiu": 37.67,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795896253354,
+      "end": 1795896439216,
+      "durationMs": 185872,
+      "toolCalls": 11,
+      "tokens": 431527,
+      "prompt": "Implémente pour le défi E-L les huit modules suivants uniquement : customs, slots, inventory, cooling, charging, beacons, emissions, delays. Lis briefs/task-e.m"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795896253346,
+      "end": 1795896440874,
+      "durationMs": 187531,
+      "toolCalls": 10,
+      "tokens": 428785,
+      "prompt": "Implémente pour le défi E-L les huit modules suivants uniquement : reservations, staffing, weather, returns, messages, maintenance, awards, seals. Lis briefs/ta"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795896253347,
+      "end": 1795896484363,
+      "durationMs": 231018,
+      "toolCalls": 15,
+      "tokens": 610928,
+      "prompt": "Implémente pour le défi E-L les huit modules suivants uniquement : permits, route, invoice, fuel, packing, vouchers, tolls, rations. Lis briefs/task-e.md en ent"
+    }
+  ]
+}
