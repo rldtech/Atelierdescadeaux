@@ -33,13 +33,15 @@ test("validates E without exposing hidden cases and rejects forbidden changes", 
     writeFileSync(join(candidate, "package.json"), JSON.stringify({ type: "module", scripts: { check: "node --version" } }));
     writeFileSync(join(candidate, "src", "tour", "types.ts"), "export type Placeholder = string;\n");
     writeFileSync(join(candidate, "src", "tour", "index.ts"), "// exports\n");
-    const modules = ["customs", "slots", "fuel", "inventory", "route", "invoice", "packing", "weather", "staffing", "returns", "messages", "seals"];
+    const modules = ["customs", "slots", "permits", "reservations", "fuel", "inventory", "route", "invoice",
+      "cooling", "vouchers", "charging", "maintenance", "packing", "weather", "staffing", "returns",
+      "messages", "seals", "tolls", "emissions", "rations", "beacons", "awards", "delays"];
     writeFileSync(join(suite, "exports.ts"), "export {};\n");
     for (const name of modules) {
       writeFileSync(join(suite, `${name}.test.ts`), [
         'import { it, expect } from "vitest";',
         `import { answer } from "../src/tour/${name}";`,
-        'for (let i = 0; i < 18; i++) it(`hidden-secret-${i}`, () => expect(answer).toBe(true));',
+        `for (let i = 0; i < ${name === "vouchers" ? 19 : 18}; i++) it(\`hidden-secret-\${i}\`, () => expect(answer).toBe(true));`,
         "",
       ].join("\n"));
     }
@@ -51,20 +53,20 @@ test("validates E without exposing hidden cases and rejects forbidden changes", 
     const baseline = validate("base", "e-s");
     assert.equal(baseline.result.status, 1);
     assert.equal(baseline.data.acceptanceCasesPassed, 0);
-    assert.equal(baseline.data.acceptanceCasesExpected, 36);
+    assert.equal(baseline.data.acceptanceCasesExpected, 72);
     assert.deepEqual(baseline.data.protectedChanged, []);
 
-    for (const name of modules.slice(0, 2)) writeFileSync(join(candidate, "src", "tour", `${name}.ts`), "export const answer = true;\n");
+    for (const name of modules.slice(0, 4)) writeFileSync(join(candidate, "src", "tour", `${name}.ts`), "export const answer = true;\n");
     writeFileSync(join(candidate, "src", "tour", "index.ts"), 'export * from "./customs";\nexport * from "./slots";\n');
     const small = validate("small", "e-s");
     assert.equal(small.result.status, 0, small.result.stderr);
-    assert.equal(small.data.acceptanceCasesPassed, 36);
+    assert.equal(small.data.acceptanceCasesPassed, 72);
 
-    for (const name of modules.slice(2)) writeFileSync(join(candidate, "src", "tour", `${name}.ts`), "export const answer = true;\n");
+    for (const name of modules.slice(4)) writeFileSync(join(candidate, "src", "tour", `${name}.ts`), "export const answer = true;\n");
     writeFileSync(join(candidate, "src", "tour", "index.ts"), 'export { answer } from "./fuel";\n');
     const correct = validate("correct");
     assert.equal(correct.result.status, 0, correct.result.stderr);
-    assert.equal(correct.data.acceptanceCasesPassed, 216);
+    assert.equal(correct.data.acceptanceCasesPassed, 433);
     assert.equal(correct.data.passed, true);
     assert.equal(existsSync(join(candidate, "acceptance")), false);
     assert.equal(existsSync(join(candidate, "runs", "correct", "acceptance.json")), false);
@@ -72,7 +74,7 @@ test("validates E without exposing hidden cases and rejects forbidden changes", 
     writeFileSync(join(candidate, "src", "tour", "fuel.ts"), "export const answer = false;\n");
     const mutant = validate("mutant");
     assert.equal(mutant.result.status, 1);
-    assert.equal(mutant.data.acceptanceCasesPassed, 198);
+    assert.equal(mutant.data.acceptanceCasesPassed, 415);
     assert.deepEqual(mutant.data.failedTests, []);
     assert.doesNotMatch(mutant.result.stdout, /hidden-secret/);
     assert.doesNotMatch(JSON.stringify(mutant.data), /hidden-secret/);
@@ -95,7 +97,7 @@ test("validates E without exposing hidden cases and rejects forbidden changes", 
     writeFileSync(join(candidate, "src", "tour", "slots.ts"), "export const answer = true;\n");
     const coupled = validate("coupled");
     assert.equal(coupled.result.status, 1);
-    assert.equal(coupled.data.acceptanceCasesPassed, 216);
+    assert.equal(coupled.data.acceptanceCasesPassed, 433);
     assert.deepEqual(coupled.data.protectedChanged, ["src/tour/fuel.ts"]);
 
     rmSync(join(candidate, "src", "tour", "index.ts"));

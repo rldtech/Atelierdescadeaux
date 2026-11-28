@@ -233,3 +233,130 @@ export interface ReservationPlan {
   reservations: { requestId: string; stationId: string }[];
   rejected: string[];
 }
+
+export type CoolingError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface TemperatureSample {
+  id: string;
+  minute: number;
+  temperatureC: number;
+}
+export interface CoolingReport {
+  samples: { id: string; outside: boolean; consecutive: number; alert: boolean }[];
+  firstAlertId: string | null;
+}
+
+export type VoucherError = "INVALID_INPUT" | "DUPLICATE_ID" | "LIMIT_EXCEEDED";
+export interface Voucher {
+  id: string;
+  percent: number;
+  limitCents: number;
+  startsDay: number;
+  endsDay: number;
+  uses: number;
+}
+export interface VoucherOrder {
+  id: string;
+  amountCents: number;
+  day: number;
+}
+export interface VoucherPlan {
+  orders: { id: string; voucherId: string | null; discountCents: number }[];
+  totalDiscountCents: number;
+  remaining: { id: string; uses: number }[];
+}
+
+export type ChargingError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface BatteryLeg {
+  id: string;
+  consumption: number;
+  chargeAfter: number;
+}
+export interface BatteryReport {
+  completed: { id: string; before: number; after: number }[];
+  stoppedAt: string | null;
+  finalCharge: number;
+}
+
+export type MaintenanceError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface MaintenancePart {
+  id: string;
+  intervalKm: number;
+  sinceServiceKm: number;
+  mandatory: boolean;
+}
+export interface MaintenanceReport {
+  parts: { id: string; remainingKm: number; status: "ok" | "due" | "overdue" }[];
+  departureAllowed: boolean;
+}
+
+export type TollError = "INVALID_INPUT" | "DUPLICATE_ID" | "LIMIT_EXCEEDED";
+export interface TollPassage {
+  id: string;
+  day: number;
+  amountCents: number;
+  exempt: boolean;
+}
+export interface TollReport {
+  passages: { id: string; chargedCents: number }[];
+  totalCents: number;
+}
+
+export type EmissionsError = "INVALID_INPUT" | "DUPLICATE_ID" | "LIMIT_EXCEEDED";
+export interface EmissionLeg {
+  id: string;
+  distanceKm: number;
+  gramsPerKm: number;
+  passengers: number;
+}
+export interface EmissionsReport {
+  legs: { id: string; grossGrams: number; perPersonGrams: number }[];
+  grossGrams: number;
+}
+
+export type RationsError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface RationRequest {
+  id: string;
+  quantity: number;
+  priority: number;
+  minimum: number;
+}
+export interface RationPlan {
+  fulfilled: { id: string; quantity: number }[];
+  rejected: string[];
+  remaining: number;
+}
+
+export type BeaconError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface BeaconReading {
+  id: string;
+  beacon: string;
+  minute: number;
+  signal: number;
+}
+export interface BeaconReport {
+  beacons: { beacon: string; latestId: string; age: number; status: "ok" | "weak" | "stale" }[];
+}
+
+export type AwardsError = "INVALID_INPUT" | "DUPLICATE_ID";
+export interface AwardEntry {
+  id: string;
+  points: number;
+  penalty: number;
+  eligible: boolean;
+}
+export interface AwardReport {
+  winners: { id: string; score: number; rank: number }[];
+  excluded: string[];
+}
+
+export type DelayError = "INVALID_INPUT" | "DUPLICATE_ID" | "LIMIT_EXCEEDED";
+export interface DelayEvent {
+  id: string;
+  delayMinutes: number;
+  recoveredMinutes: number;
+}
+export interface DelayReport {
+  events: { id: string; delayMinutes: number }[];
+  finalDelayMinutes: number;
+  peakDelayMinutes: number;
+}

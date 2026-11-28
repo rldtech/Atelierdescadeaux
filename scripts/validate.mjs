@@ -12,9 +12,10 @@ const args = Object.fromEntries(
 const task = (args.task ?? "").toLowerCase();
 const run = args.run;
 const acceptanceRoot = args.acceptance && resolve(args.acceptance);
-const smallModules = ["customs", "slots"];
-const mediumModules = [...smallModules, "fuel", "inventory", "route", "invoice"];
-const largeModules = [...mediumModules, "packing", "weather", "staffing", "returns", "messages", "seals"];
+const smallModules = ["customs", "slots", "permits", "reservations"];
+const mediumModules = [...smallModules, "fuel", "inventory", "route", "invoice", "cooling", "vouchers", "charging", "maintenance"];
+const largeModules = [...mediumModules, "packing", "weather", "staffing", "returns", "messages", "seals",
+  "tolls", "emissions", "rations", "beacons", "awards", "delays"];
 const eLevels = { "e-s": smallModules, "e-m": mediumModules, "e-l": largeModules, e: largeModules };
 if (!["a", "b", "c", "d-court", "d-long", ...Object.keys(eLevels)].includes(task)
   || !run || !/^[\w-]+$/.test(run) || !acceptanceRoot) {
@@ -42,7 +43,7 @@ const PROTECTED = {
 // Expected number of hidden cases: a suite that fails to load still counts its cases as failed.
 const EXPECTED_CASES = {
   a: 15, b: 13, c: 28, "d-court": 18, "d-long": 42,
-  "e-s": 36, "e-m": 108, "e-l": 216, e: 216,
+  "e-s": 72, "e-m": 217, "e-l": 433, e: 433,
 };
 
 const sh = (cmd, cmdArgs) => {

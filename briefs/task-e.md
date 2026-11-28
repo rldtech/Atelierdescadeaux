@@ -1,9 +1,16 @@
 # Défi E — la grande tournée
 
-Douze ateliers régionaux calculent chacun un résultat indépendant. La taille
-indiquée dans le prompt détermine les ateliers à implémenter : E-S comprend
-`customs` et `slots` ; E-M comprend les six premiers ateliers ; E-L comprend
-les douze. Implémenter les fonctions demandées dans leur propre fichier `src/tour/<nom>.ts`,
+Vingt-quatre ateliers régionaux calculent chacun un résultat indépendant. La
+taille indiquée dans le prompt détermine les ateliers à implémenter :
+
+- E-S : `customs`, `slots`, `permits`, `reservations`.
+- E-M : ces quatre ateliers et `fuel`, `inventory`, `route`, `invoice`,
+  `cooling`, `vouchers`, `charging`, `maintenance`.
+- E-L : ces douze ateliers et `packing`, `weather`, `staffing`, `returns`,
+  `messages`, `seals`, `tolls`, `emissions`, `rations`, `beacons`, `awards`,
+  `delays`.
+
+Implémenter les fonctions demandées dans leur propre fichier `src/tour/<nom>.ts`,
 ajouter leurs réexports nommés (ou `export *`) depuis leur fichier respectif
 dans `src/tour/index.ts` et des tests publics pertinents.
 Les types sont fournis dans `src/tour/types.ts`. Aucune fonction n'appelle
@@ -307,3 +314,172 @@ le séjour et dont la capacité n'est jamais dépassée par les réservations d�
 acceptées, y compris les groupes partiellement chevauchants. Des séjours
 adjacents ne se chevauchent pas. Une demande refusée ne consomme rien.
 `reservations` et `rejected` suivent l'ordre de traitement.
+
+## Chaîne du froid
+
+```ts
+export function monitorCooling(
+  samples: TemperatureSample[], minC: number, maxC: number, alertAfter: number,
+): TourResult<CoolingReport, CoolingError>;
+```
+
+Dans `src/tour/cooling.ts`. Les températures sont des entiers de -80 à 60 °C,
+les minutes de 0 à 100 000 ; `minC <= maxC`, `alertAfter` est un entier
+de 1 à 1000. Les échantillons sont traités par minute croissante puis id
+croissant ; plusieurs lectures peuvent partager la même minute. Une lecture
+est hors plage uniquement en dessous de `minC` ou au-dessus de `maxC`.
+`consecutive` est le nombre de lectures hors plage consécutives depuis la
+dernière lecture dans la plage, et vaut zéro pour une lecture dans la plage.
+`alert` vaut vrai quand ce nombre atteint ou dépasse `alertAfter`.
+`firstAlertId` contient l'id de la première lecture en alerte dans cet ordre,
+ou null si aucune ; les lignes suivent l'ordre de traitement.
+
+## Bons cadeaux
+
+```ts
+export function applyVouchers(
+  vouchers: Voucher[], orders: VoucherOrder[],
+): TourResult<VoucherPlan, VoucherError>;
+```
+
+Dans `src/tour/vouchers.ts`. Dates de 0 à 100 000, début et fin du bon
+inclusifs, début au plus égal à fin ; pourcentage de 0 à 100, plafond de
+0 à 1 000 000 centimes, utilisations de 0 à 1000. Montants des commandes
+de 0 à 1 000 000 centimes. Traiter les commandes dans leur ordre d'entrée.
+Pour chaque bon valide au jour de commande et disposant d'une utilisation,
+la remise est le minimum du plafond et de `floor(montant * pourcentage / 100)`.
+Choisir la remise strictement positive la plus élevée, puis le plus petit id.
+Décompter une utilisation uniquement si un bon a été choisi. Sinon l'id du
+bon est null et la remise nulle. `remaining` suit l'ordre initial des bons.
+Si le total des remises dépasse 1 000 000 000, retourner `LIMIT_EXCEEDED`.
+
+## Batterie
+
+```ts
+export function simulateBattery(
+  legs: BatteryLeg[], capacity: number, initialCharge: number,
+): TourResult<BatteryReport, ChargingError>;
+```
+
+Dans `src/tour/charging.ts`. Toutes les valeurs sont des entiers de 0 à
+1 000 000 ; `initialCharge` ne dépasse pas `capacity`. Parcourir les trajets
+dans l'ordre d'entrée. Si la charge actuelle est inférieure à la consommation,
+arrêter avant ce trajet : `stoppedAt` vaut son id et aucun trajet suivant n'est
+traité. Sinon, soustraire la consommation, ajouter `chargeAfter` sans dépasser
+la capacité, puis enregistrer la charge avant le trajet et après recharge.
+Si tous les trajets sont effectués, `stoppedAt` est null. `finalCharge` est
+la charge au moment de l'arrêt ou à la fin.
+
+## Maintenance
+
+```ts
+export function inspectMaintenance(
+  parts: MaintenancePart[], nextTripKm: number,
+): TourResult<MaintenanceReport, MaintenanceError>;
+```
+
+Dans `src/tour/maintenance.ts`. Les distances sont des entiers de 0 à
+1 000 000, sauf `intervalKm` qui est strictement positif ; `mandatory` est
+booléen. La distance restante est `max(0, intervalKm - sinceServiceKm)`.
+Un composant est `overdue` si la distance depuis entretien dépasse son
+intervalle ; sinon `due` si le trajet suivant dépasse strictement la distance
+restante, sinon `ok`. Un composant obligatoire qui n'est pas `ok` interdit le
+départ ; un composant facultatif ne l'interdit jamais. Les lignes suivent
+l'ordre d'entrée et une liste vide autorise le départ.
+
+## Péages
+
+```ts
+export function calculateTolls(
+  passages: TollPassage[], dailyCapCents: number,
+): TourResult<TollReport, TollError>;
+```
+
+Dans `src/tour/tolls.ts`. Les jours sont des entiers de 0 à 100 000 ; les
+montants et le plafond journalier de 0 à 1 000 000 centimes ; `exempt` est
+booléen. Traiter les passages dans l'ordre d'entrée. Un passage exempt
+coûte zéro et n'utilise pas le plafond. Un autre coûte le minimum de son
+montant et du plafond restant pour son jour, indépendamment des autres jours.
+Les lignes suivent l'ordre d'entrée et le total est la somme des lignes.
+Si le total dépasse 1 000 000 000 centimes, retourner `LIMIT_EXCEEDED`.
+
+## Émissions
+
+```ts
+export function calculateEmissions(
+  legs: EmissionLeg[],
+): TourResult<EmissionsReport, EmissionsError>;
+```
+
+Dans `src/tour/emissions.ts`. Distance de 0 à 100 000 km, taux de 0 à
+100 000 grammes par kilomètre, passagers de 1 à 1000 ; tous sont entiers.
+Le brut par trajet est le produit distance × taux. La quantité par personne
+est le brut divisé par le nombre de passagers, arrondi à l'entier supérieur.
+Les lignes suivent l'ordre d'entrée et le total est la somme des bruts,
+pas des montants par personne. Si une ligne brute ou le total dépasse
+1 000 000 000 grammes, retourner `LIMIT_EXCEEDED`.
+
+## Rations
+
+```ts
+export function allocateRations(
+  requests: RationRequest[], stock: number,
+): TourResult<RationPlan, RationsError>;
+```
+
+Dans `src/tour/rations.ts`. Le stock est un entier de 0 à 1 000 000 ; les
+quantités demandées vont de 1 à 1000, le minimum acceptable de 1 à la quantité
+demandée et les priorités de -1000 à 1000. Traiter les demandes par priorité
+décroissante puis id croissant. Si le stock restant est inférieur au minimum,
+rejeter sans rien déduire. Sinon distribuer le minimum de la quantité demandée
+et du stock restant, puis déduire cette distribution. Les listes suivent
+chacune l'ordre de traitement ; `remaining` contient le stock final.
+
+## Balises
+
+```ts
+export function assessBeacons(
+  readings: BeaconReading[], now: number, maxAge: number, minSignal: number,
+): TourResult<BeaconReport, BeaconError>;
+```
+
+Dans `src/tour/beacons.ts`. L'identifiant de balise suit les règles d'un SKU.
+Minutes, `now` et `maxAge` sont des entiers de 0 à 100 000 ; une lecture
+future est invalide. Les signaux et `minSignal` sont des entiers de 0 à 100.
+Pour chaque balise, retenir la lecture la plus récente, puis celle dont l'id
+est le plus petit si les minutes sont égales. Son âge vaut `now - minute`.
+Le statut est `stale` si l'âge dépasse strictement `maxAge`, sinon `weak` si
+le signal est strictement inférieur à `minSignal`, sinon `ok`. `stale` prime
+sur `weak`. Renvoyer les balises par identifiant de balise croissant.
+
+## Récompenses
+
+```ts
+export function rankAwards(
+  entries: AwardEntry[], winnerCount: number,
+): TourResult<AwardReport, AwardsError>;
+```
+
+Dans `src/tour/awards.ts`. Points et pénalités entiers de 0 à 100 000,
+`eligible` booléen ; `winnerCount` entier de 0 à 1000. Le score est
+`max(0, points - penalty)`. Trier les participants éligibles par score
+décroissant puis id croissant, et retenir au plus `winnerCount` d'entre eux.
+Le rang est leur position à partir de 1, même en cas d'égalité.
+`excluded` contient seulement les participants inéligibles, dans l'ordre
+d'entrée ; les éligibles au-delà de la limite n'y figurent pas.
+
+## Retards
+
+```ts
+export function calculateDelays(
+  events: DelayEvent[], initialMinutes: number,
+): TourResult<DelayReport, DelayError>;
+```
+
+Dans `src/tour/delays.ts`. Toutes les durées sont des entiers de 0 à
+1 000 000 minutes. Traiter les événements dans leur ordre d'entrée : ajouter
+`delayMinutes` au retard courant, puis retirer `recoveredMinutes`, sans
+descendre sous zéro. La ligne contient le retard après récupération.
+`finalDelayMinutes` est le retard final ; `peakDelayMinutes` est le maximum
+des retards après récupération et du retard initial. Si le retard atteint
+plus de 1 000 000 000 après récupération, retourner `LIMIT_EXCEEDED`.

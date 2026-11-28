@@ -53,11 +53,11 @@ tentatives, les interventions et l'arrêt. Tester la mesure elle-même avec
 ### Défi E : la grande tournée
 
 Le brief [`briefs/task-e.md`](briefs/task-e.md) décrit les ateliers
-indépendants. Les tailles initiales sont E-S : `customs`, `slots` ; E-M :
-ces deux ateliers plus `fuel`, `inventory`, `route`, `invoice` ; E-L : ces
-six ateliers plus `packing`, `weather`, `staffing`, `returns`, `messages`,
-`seals`. Chaque atelier n'a que son fichier et ses propres données ; le seul
-fichier à compléter en commun est l'index de réexports, fourni vide.
+indépendants. Les tailles initiales étaient 2/6/12. Après le premier pilote
+à 6,7 minutes, elles sont augmentées proportionnellement par un facteur 2,
+à 4/12/24, selon les listes du brief. Chaque atelier n'a que son fichier
+et ses propres données ; le seul fichier à compléter en commun est l'index
+de réexports, fourni vide.
 
 **Calibrage préalable.** Un pilote solo non compté réalise E-L. Si son annonce
 de fin est inférieure à 20 minutes, augmenter les trois nombres d'ateliers
@@ -75,8 +75,8 @@ une session neuve, modèle `gpt-6.1-terra`, avec `npm ci` au début et une
 limite de 60 minutes depuis l'envoi du prompt. Ne pas exécuter les runs
 simultanément. L'équipe comprend un coordinateur et trois exécutants
 `general-purpose` ; contrairement aux défis A–D, le coordinateur ne réalise
-pas les modules. À la taille initiale E-S, deux exécutants ont chacun un
-module et le troisième n'en a pas ; cette limite doit être signalée.
+pas les modules. À la taille E-S de quatre modules, la répartition est
+nécessairement 2/1/1.
 
 La mesure principale est le temps jusqu'à la première validation externe
 réussie. À l'échéance, conserver également le nombre de cas réussis, même
@@ -125,8 +125,7 @@ Solo :
 > Tu es coordinateur de trois exécutants general-purpose, modèle
 > gpt-6.1-terra. Répartis les modules aussi équitablement que possible entre
 > eux, lance exactement trois exécutants en parallèle, coordonne leurs réexports et vérifie
-> `npm run check`. À E-S, deux exécutants travaillent chacun sur un module ;
-> le troisième n'a pas de module et ne réalise aucune tâche. Tu ne fais pas l'implémentation toi-même,
+> `npm run check`. Tu ne fais pas l'implémentation toi-même,
 > sauf les réexports de l'index. Relance si nécessaire. Ne pose une question
 > que si tu es réellement bloqué. Termine par un court résumé.
 

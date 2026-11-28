@@ -24,10 +24,13 @@ peut encore être conclue.
 
 ## Préparation du deuxième pilote
 
-Facteur retenu : ×2, soit 4, 12 et 24 ateliers. Préparation en cours :
-`permits` et `reservations` sont spécifiés et disposent chacun de 18 cas
-cachés et d'une référence indépendante. Dix autres ateliers, leur référence,
-leurs suites et l'adaptation du validateur restent nécessaires avant de
-figer la nouvelle baseline et de lancer le pilote 2. Les tailles et le
-validateur du commit `d9964ab` restent ceux du pilote 1 : ne pas les utiliser
-pour ce deuxième pilote.
+Facteur retenu : ×2, soit 4, 12 et 24 ateliers. Douze ateliers supplémentaires
+ont été spécifiés avec une référence et une suite par module : 18 cas chacun,
+sauf `vouchers` qui en compte 19. Les tailles et le validateur du commit
+`d9964ab` restent ceux du pilote 1 : ne pas les utiliser pour le pilote 2.
+Contrôles préalables en clone isolé : baseline E-L 0/433 ; référence
+E-S 72/72, E-M 217/217, E-L 433/433 ; mutant E-L 432/433.
+Empreinte SHA-256 du manifeste des 25 fichiers de suite :
+`9a847db116cd6f5188315fc1e14ffd6f7892875f1a3204a2909bd3ac1f6f6d03`.
+Le manifeste est constitué des lignes `nom:sha256` triées par nom, en UTF-8,
+séparées par LF, avec un LF final.
