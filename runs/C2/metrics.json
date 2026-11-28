@@ -1,0 +1,51 @@
+{
+  "run": "C2",
+  "config": "team",
+  "task": "C",
+  "session": "021e6964-0bd8-45c1-9926-86bf01d1135c",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 8.4,
+  "elapsedToValidatedMin": 9.8,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.2,
+  "subagentActiveMin": 9.7,
+  "cumulativeActiveMin": 13,
+  "subagentsLaunched": 2,
+  "maxParallelSubagents": 2,
+  "parallelOverlapMin": 4.8,
+  "coordinationToolCalls": 4,
+  "coordinatorWaitMin": 0,
+  "toolCalls": 42,
+  "failedToolCalls": 0,
+  "editCalls": 7,
+  "checkRuns": 7,
+  "checkRunsWithFailures": 0,
+  "subagentTokens": 957078,
+  "premiumRequests": 1,
+  "aiu": 19.74,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795872929372,
+      "end": 1795873214742,
+      "durationMs": 285493,
+      "toolCalls": 15,
+      "tokens": 446569,
+      "prompt": "Tu es l'exécutant 1 d'une équipe de deux. Lis impérativement briefs\\task-c.md en entier : c'est la spécification obligatoire. Objectif : implémenter Gift.fragil"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795872929438,
+      "end": 1795873226852,
+      "durationMs": 297570,
+      "toolCalls": 13,
+      "tokens": 510509,
+      "prompt": "Tu es l'exécutant 2 d'une équipe de deux. Lis impérativement briefs\\task-c.md en entier : c'est la spécification obligatoire. Objectif : implémenter tarificatio"
+    }
+  ]
+}
