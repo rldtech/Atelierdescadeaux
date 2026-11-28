@@ -1,0 +1,17 @@
+
+> atelier-des-cadeaux@1.0.0 check
+> tsc --noEmit && vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/r.le-disez/Atelierdescadeaux-worktrees/rldtech-scaling-winner[39m
+
+ [32m✓[39m tests/shipping.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m✓[39m tests/rules.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 2[2mms[22m[39m
+ [32m✓[39m tests/checkout.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m tests/tour-e-s.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 20:18:32
+[2m   Duration [22m 511ms[2m (transform 120ms, setup 0ms, collect 319ms, tests 14ms, environment 1ms, prepare 480ms)[22m
+

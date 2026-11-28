@@ -1,0 +1,2 @@
+run,config,task,session,models,elapsedToDoneMin,elapsedToValidatedMin,validated,humanInterventions,mainActiveMin,subagentActiveMin,cumulativeActiveMin,subagentsLaunched,maxParallelSubagents,parallelOverlapMin,coordinationToolCalls,delegationDurationMin,coordinatorWaitMin,preparationToFirstDelegationMin,afterLastSubagentToDoneMin,toolCalls,failedToolCalls,editCalls,checkRuns,checkRunsWithFailures,checkDurationMin,subagentTokens,premiumRequests,aiu
+E-S3,solo,E-S,9caf8d3a-026d-4226-a5cc-2d6ba1a1947b,gpt-6.1-terra,3.5,4.6,true,0,3.4,0,3.4,0,0,0,0,0,0,,,20,0,4,2,0,0.2,,1,12.73
