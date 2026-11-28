@@ -1,0 +1,65 @@
+{
+  "run": "E-M2",
+  "config": "team",
+  "task": "E-M",
+  "session": "18aab42d-c9ba-4a25-960b-e6dee6293cd2",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 7.6,
+  "elapsedToValidatedMin": 8,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.2,
+  "subagentActiveMin": 11.2,
+  "cumulativeActiveMin": 14.4,
+  "subagentsLaunched": 3,
+  "maxParallelSubagents": 3,
+  "parallelOverlapMin": 3.7,
+  "coordinationToolCalls": 10,
+  "delegationDurationMin": 0.4,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": 1.3,
+  "afterLastSubagentToDoneMin": 0.4,
+  "toolCalls": 87,
+  "failedToolCalls": 0,
+  "editCalls": 15,
+  "checkRuns": 10,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 1.9,
+  "subagentTokens": 1867566,
+  "premiumRequests": 1,
+  "aiu": 43.83,
+  "subagents": [
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795894534564,
+      "end": 1795894702346,
+      "durationMs": 167784,
+      "toolCalls": 11,
+      "tokens": 413208,
+      "prompt": "Implémente exclusivement les quatre modules E-M inventory, route, invoice, charging et leurs tests publics pertinents. Lis briefs\\task-e.md et src\\tour\\types.ts"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795894534566,
+      "end": 1795894722106,
+      "durationMs": 187543,
+      "toolCalls": 14,
+      "tokens": 418404,
+      "prompt": "Implémente exclusivement les quatre modules E-M permits, reservations, vouchers, maintenance et leurs tests publics pertinents. Lis briefs\\task-e.md et src\\tour"
+    },
+    {
+      "name": "general-purpose",
+      "model": "gpt-6.1-terra",
+      "start": 1795894534564,
+      "end": 1795894727098,
+      "durationMs": 192536,
+      "toolCalls": 14,
+      "tokens": 474974,
+      "prompt": "Implémente exclusivement les quatre modules E-M customs, slots, fuel, cooling et leurs tests publics pertinents. Lis briefs\\task-e.md et src\\tour\\types.ts ; res"
+    }
+  ]
+}
