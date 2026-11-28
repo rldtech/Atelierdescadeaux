@@ -10,7 +10,7 @@ Article associé : *Advent of Tech 2026, Onepoint* (lien ajouté à la publicati
 - `src/zones.ts` : zones de livraison et tarifs.
 - `src/shipping.ts` : frais de livraison d'un cadeau.
 - `src/checkout.ts` et `src/receipt.ts` : devis et reçu d'un chargement de traîneau.
-- `src/rules/` : mécanisme de validation (sans règles au départ).
+- `src/rules/` : validation du [poids maximal](docs/rules/max-weight.md) et de la [destination](docs/rules/allowed-destination.md).
 
 ```bash
 npm ci
