@@ -1,0 +1,30 @@
+{
+  "run": "C3",
+  "config": "solo",
+  "task": "C",
+  "session": "1cd0a8b2-7221-4671-b6bf-004fbbde06fb",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 7.7,
+  "elapsedToValidatedMin": 9.9,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 7.1,
+  "subagentActiveMin": 0,
+  "cumulativeActiveMin": 7.1,
+  "subagentsLaunched": 0,
+  "maxParallelSubagents": 0,
+  "parallelOverlapMin": 0,
+  "coordinationToolCalls": 0,
+  "coordinatorWaitMin": 0,
+  "toolCalls": 24,
+  "failedToolCalls": 0,
+  "editCalls": 3,
+  "checkRuns": 2,
+  "checkRunsWithFailures": 1,
+  "subagentTokens": null,
+  "premiumRequests": 1,
+  "aiu": 13.35,
+  "subagents": []
+}
