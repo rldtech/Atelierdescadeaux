@@ -1,0 +1,33 @@
+{
+  "run": "D7",
+  "config": "solo",
+  "task": "D-LONG",
+  "session": "55a85d56-5c33-497d-967a-e4e85a384219",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "elapsedToDoneMin": 3.3,
+  "elapsedToValidatedMin": 4.4,
+  "validated": true,
+  "humanInterventions": 0,
+  "mainActiveMin": 3.2,
+  "subagentActiveMin": 0,
+  "cumulativeActiveMin": 3.2,
+  "subagentsLaunched": 0,
+  "maxParallelSubagents": 0,
+  "parallelOverlapMin": 0,
+  "coordinationToolCalls": 0,
+  "coordinatorWaitMin": 0,
+  "preparationToFirstDelegationMin": null,
+  "afterLastSubagentToDoneMin": null,
+  "toolCalls": 15,
+  "failedToolCalls": 1,
+  "editCalls": 3,
+  "checkRuns": 2,
+  "checkRunsWithFailures": 0,
+  "checkDurationMin": 0.5,
+  "subagentTokens": null,
+  "premiumRequests": 1,
+  "aiu": 13.69,
+  "subagents": []
+}
