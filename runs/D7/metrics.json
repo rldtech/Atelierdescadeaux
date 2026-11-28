@@ -17,6 +17,7 @@
   "maxParallelSubagents": 0,
   "parallelOverlapMin": 0,
   "coordinationToolCalls": 0,
+  "delegationDurationMin": 0,
   "coordinatorWaitMin": 0,
   "preparationToFirstDelegationMin": null,
   "afterLastSubagentToDoneMin": null,
