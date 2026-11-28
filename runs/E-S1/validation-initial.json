@@ -1,0 +1,18 @@
+{
+  "run": "E-S1",
+  "task": "E-S",
+  "validatedAt": "2026-11-28T19:03:17.401Z",
+  "checkPassed": true,
+  "acceptancePassed": false,
+  "acceptanceTotal": 72,
+  "acceptanceFailed": 4,
+  "acceptanceCasesPassed": 68,
+  "acceptanceCasesExpected": 72,
+  "failedTests": [],
+  "brokenSuites": [],
+  "protectedChanged": [
+    "src/tour/index.ts"
+  ],
+  "diffStat": "1 file changed, 4 insertions(+), 1 deletion(-)",
+  "passed": false
+}
